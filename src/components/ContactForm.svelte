@@ -71,6 +71,7 @@
   // pedido nace pagado y el botón no puede decir «pagar».
   const isFreeOrder = $derived(quote != null && quote.totalDueNowCents === 0);
   const orderPaid = $derived(savedOrder?.status === 'paid');
+  const accessActive = $derived(savedOrder?.provisioning_status === 'ready');
   const selectedPlan = $derived(plans.find((item) => item.key === plan));
   const includesAppointments = $derived(selectedPlan?.prices[country]?.appointmentOperations != null);
 
@@ -284,22 +285,6 @@
       await showError();
     }
   }
-
-  function retryCheckout() {
-    if (!savedOrder?.token) return;
-    status = STATUS.LOADING;
-    fetch(`${CHECKOUT_ENDPOINT.replace(/\/checkout$/, '')}/pedidos/${savedOrder.token}/checkout`, { method: 'POST' })
-      .then(async (response) => {
-        const data = await response.json();
-        if (!response.ok || !data.ok) throw new Error(data?.error ?? 'No se pudo abrir el pago.');
-        if (data.checkout?.checkout_url) window.location.assign(data.checkout.checkout_url);
-        else throw new Error(data.checkout?.message ?? 'El pago todavía no está disponible.');
-      })
-      .catch((error) => {
-        formError = error.message;
-        status = STATUS.ERROR;
-      });
-  }
 </script>
 
 {#if status === STATUS.SUCCESS}
@@ -313,23 +298,21 @@
     <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full gradient-cta text-white" aria-hidden="true">
       <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" /></svg>
     </span>
-    <h3 class="mt-5 font-display text-2xl font-semibold text-ink">{orderPaid ? 'Acceso activado' : 'Pedido guardado'}</h3>
+    <h3 class="mt-5 font-display text-2xl font-semibold text-ink">{accessActive ? 'Acceso activado' : 'Pedido guardado'}</h3>
     <p class="mx-auto mt-3 max-w-md text-base leading-relaxed text-mist">
-      {#if orderPaid}
+      {#if accessActive}
         Tu acceso a UnionMolar ya está activo. En breve recibirás en tu correo el enlace para entrar en app.unionmolar.com y asignar tu clave.
+        {#if !orderPaid}El pago sigue pendiente: te enviaremos las instrucciones para completarlo.{/if}
+      {:else if orderPaid}
+        Tu pago está confirmado. Estamos terminando de activar tu acceso y te enviaremos por correo el enlace para entrar en app.unionmolar.com.
       {:else if savedOrder?.provider === 'wompi'}
         Tu pedido está preparado. Continúa el pago para activar la configuración.
       {:else}
-        Tu pedido está guardado. Estamos cambiando nuestro proveedor de pagos para tu país: te enviaremos por correo las instrucciones para completarlo.
+        Tu pedido está guardado. Estamos activando tu acceso y cambiando nuestro proveedor de pagos para tu país: te enviaremos por correo las instrucciones para completar el pago.
       {/if}
     </p>
     {#if savedOrder?.token}
       <p class="mt-4 text-sm text-mist">Referencia: {savedOrder.token}</p>
-    {/if}
-    {#if !orderPaid && savedOrder?.provider !== 'wompi'}
-      <button class="mt-6 rounded-full border border-ink/25 px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-ink/5" type="button" onclick={retryCheckout} disabled={isLoading}>
-        Reintentar pago
-      </button>
     {/if}
   </div>
 {:else}
