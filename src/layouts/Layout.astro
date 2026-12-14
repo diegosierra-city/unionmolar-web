@@ -6,6 +6,7 @@
  */
 import '../styles/global.css';
 import CookieNotice from '../components/CookieNotice.astro';
+import { WEB_VERSION } from '../lib/version';
 import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -256,6 +257,7 @@ const footerLinks = [
           <p class="mt-2 text-sm text-white/75">
             © {new Date().getFullYear()} UnionMolar. Todos los derechos reservados.
           </p>
+          <p class="mt-1 text-xs text-white/50">Versión {WEB_VERSION}</p>
         </div>
       </div>
       </div>

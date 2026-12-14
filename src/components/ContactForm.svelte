@@ -485,7 +485,7 @@
           </div>
         </dl>
         <p class="mt-3 text-[0.8125rem] leading-relaxed text-mist">
-          {quote.currency === 'COP' ? 'Impuestos incluidos. ' : ''}
+          Impuestos no incluidos; pueden aplicarse según tu país.
           {#if isFreeOrder}
             Tu cupón cubre la puesta en marcha: hoy no hay nada que pagar y el acceso queda activo al enviar el formulario. La primera mensualidad se cobrará al inicio del mes siguiente.
           {:else}
