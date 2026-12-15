@@ -475,6 +475,14 @@
             La puesta en marcha cubre la configuración y las pruebas hasta el inicio del mes siguiente. La primera mensualidad se cobrará entonces por adelantado.
           {/if}
         </p>
+        {#if channel !== 'web'}
+          <p class="mt-2 text-[0.8125rem] leading-relaxed text-mist">
+            La atención por WhatsApp usa la plataforma de WhatsApp Business de Meta, que puede
+            aplicar cargos por su uso. Esos costes no están incluidos en la mensualidad ni en el
+            total de este pedido: corren por tu cuenta y se repercuten a coste, desglosados en
+            factura.
+          </p>
+        {/if}
         {#if !quote.checkoutAvailable && !isFreeOrder}
           <p class="mt-3 rounded-lg bg-white/70 p-3 text-[0.8125rem] leading-relaxed text-ink">Estamos cambiando nuestro proveedor de pagos para este país. Puedes guardar el pedido sin cargo: tu acceso quedará activo y te enviaremos por correo las instrucciones para pagar.</p>
         {/if}
