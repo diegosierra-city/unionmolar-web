@@ -6,6 +6,7 @@
  */
 import '../styles/global.css';
 import CookieNotice from '../components/CookieNotice.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import { WEB_VERSION } from '../lib/version';
 import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -229,6 +230,9 @@ const footerLinks = [
             <p class="mt-4 text-base leading-relaxed text-white/90">
               UnionMolar. Asistencia con IA para clínicas dentales. Atención personal donde más importa.
             </p>
+            <div class="mt-5">
+              <SocialLinks />
+            </div>
           </div>
 
           <nav aria-label="Pie de página">
