@@ -268,6 +268,18 @@ try {
     assert.equal(g.overflow, false);
     assert.equal(g.count, 240, 'Una sola secuencia continua para toda la apertura');
     assert.equal(g.canvases, 1, 'Un solo canvas para todos los mensajes de la apertura');
+    const hero = await evalJS(`(() => {
+      const opening = document.querySelector('${sceneSelector}');
+      const h1 = opening.querySelector('.opening-hero h1');
+      const r = h1.getBoundingClientRect();
+      const stack = document.elementsFromPoint(r.left + 16, r.top + 16);
+      return { display: getComputedStyle(opening).display,
+        inside: r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth,
+        onTop: stack.some(el => el === h1 || h1.contains(el)) };
+    })()`);
+    assert.equal(hero.display, 'block', 'La apertura activa usa flujo en bloque con el hero sobre la escena');
+    assert.equal(hero.inside, true, 'El titular inicial queda dentro del viewport sin mover el scroll');
+    assert.equal(hero.onTop, true, 'La escena no tapa el titular inicial');
     await shot(`${label}-continuo-hero`);
     await evalJS(`scrollTo(0, ${scrollForFrame(g, 1)})`);
     await waitFor(`${canvasFrame} === 1`);
@@ -367,17 +379,19 @@ try {
         const story = section.querySelector('.opening-story');
         const stage = section.querySelector('[data-opening-stage]');
         return { height: section.offsetHeight, travel: section.offsetHeight - section.querySelector('[data-seq-stage]').offsetHeight,
-          story: story.offsetHeight, stage: stage.offsetHeight,
+          story: story.offsetHeight, stage: stage.offsetHeight, hero: section.querySelector('.opening-hero').offsetHeight,
           beats: section.querySelectorAll('[data-opening-message]').length,
           overflow: document.documentElement.scrollWidth > innerWidth };
       })()`);
       assert.equal(layout.overflow, false);
       assert.equal(layout.beats, 3, 'Una sola pista fijada contiene los tres mensajes');
-      assert.ok(Math.abs(layout.height - height * 3.4) <= 2, `La apertura mide 340svh (${layout.height}px para ${height}px)`);
-      assert.ok(Math.abs(layout.travel - height * 2.4) <= 2, `El recorrido útiles es de 240svh (${layout.travel}px)`);
+      assert.ok(Math.abs(layout.height - (layout.hero + height * 2.4)) <= 2,
+        `La apertura mide el hero más 240svh (${layout.height}px para ${height}px)`);
+      assert.ok(Math.abs(layout.travel - (layout.hero + height * 1.4)) <= 2,
+        `El recorrido útil es de 240svh (${layout.travel}px)`);
       assert.ok(Math.abs(layout.stage - height) <= 1, 'La escena de mensajes permanece fijada al viewport');
       const travel = layout.travel;
-      const heroFraction = height / travel;
+      const heroFraction = layout.hero / travel;
       const scrollQ = (q) => g.top + (heroFraction + q * (1 - heroFraction)) * travel;
       for (const [beatLabel, q, activeIndex] of [['cada-paciente', .16, 0], ['unionmolar-responde', .5, 1], ['equipo', .85, 2]]) {
         await evalJS(`scrollTo(0, ${scrollQ(q)})`);
