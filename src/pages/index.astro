@@ -121,101 +121,105 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
 
     <!-- ============================================
          ESCENA 2 · #cada-paciente (propuesta §4.2)
-         Secuencia de fotogramas con scrub: el scroll avanza y
-         retrocede la animación, sincronizado. Sin JS o con
-         movimiento reducido queda el póster estático y la
+         Una sola pista fijada de 240svh muestra los tres mensajes en
+         secuencia sobre la misma secuencia de fotogramas. Sin JS o con
+         movimiento reducido quedan los pósteres estáticos apilados y la
          pista de scroll no se alarga.
          ============================================ -->
-    <section
-      id="cada-paciente"
-      class="opening-patient relative"
-    >
-      <img
-        data-seq-fallback
-        src={frameAt(0.4)}
-        alt="La cámara se aleja del rostro de la profesional hasta mostrar a la paciente en el sillón y la consulta completa"
-        class="absolute inset-0 h-full w-full object-cover"
-        width="1920"
-        height="960"
-        loading="lazy"
-        decoding="async"
-      />
-      <div data-seq-fallback class="scrim-side absolute inset-0" aria-hidden="true"></div>
+    <div class="opening-story relative">
+      <div class="opening-story-stage" data-opening-stage>
+        <section id="cada-paciente" class="opening-beat" data-opening-message aria-labelledby="paciente-heading">
+          <img
+            data-seq-fallback
+            src={frameAt(0.4)}
+            alt="La cámara se aleja del rostro de la profesional hasta mostrar a la paciente en el sillón y la consulta completa"
+            class="opening-beat-fallback opening-beat-fallback--patient absolute inset-0 h-full w-full object-cover"
+            width="1920"
+            height="960"
+            loading="lazy"
+            decoding="async"
+          />
+          <div data-seq-fallback class="scrim-side absolute inset-0" aria-hidden="true"></div>
 
-      <div class="opening-copy opening-patient-copy container relative z-10 mx-auto flex min-h-svh items-center px-5 py-28 md:px-6">
-        <div class="max-w-md lg:max-w-xl" data-seq-copy>
-          <h2
-            class="text-shadow-display font-display text-4xl leading-[1.05] font-semibold text-balance text-white sm:text-5xl lg:text-[3.4rem]"
-          >
-            Cada paciente merece tu atención.
-          </h2>
-          <p class="text-shadow-hero mt-5 max-w-prose text-base leading-relaxed text-white/90 sm:text-lg">
-            Escuchar, explicar y acompañar. Esa parte no se delega. Por eso duele
-            tanto el tiempo que se va en responder lo que ya está escrito.
-          </p>
-        </div>
+          <div class="opening-beat-copy container relative z-10 mx-auto w-full min-w-0">
+            <div class="opening-message">
+              <h2
+                id="paciente-heading"
+                class="text-shadow-display font-display text-4xl leading-[1.05] font-semibold text-balance text-white sm:text-5xl lg:text-[3.4rem]"
+              >
+                Cada paciente merece tu atención
+              </h2>
+              <p class="text-shadow-hero mt-5 max-w-prose text-base leading-relaxed text-white/90 sm:text-lg">
+                Escuchar, explicar y acompañar. Esa parte no se delega. Por eso duele
+                tanto el tiempo que se va en responder lo que ya está escrito.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="unionmolar-responde" class="opening-beat" data-opening-message aria-labelledby="responde-heading">
+          <img
+            data-seq-fallback
+            src={frameAt(0.6)}
+            alt="Una profesional acompaña a su paciente en el gabinete dental"
+            class="opening-beat-fallback opening-beat-fallback--care absolute inset-0 h-full w-full object-cover"
+            width="1920"
+            height="960"
+            loading="lazy"
+            decoding="async"
+          />
+          <div data-seq-fallback class="opening-beat-scrim absolute inset-0" aria-hidden="true"></div>
+
+          <div class="opening-beat-copy container relative z-10 mx-auto w-full min-w-0">
+            <div class="opening-message">
+              <h2
+                id="responde-heading"
+                class="text-shadow-display font-display text-4xl leading-[1.05] font-semibold text-balance text-white sm:text-5xl lg:text-[3.4rem]"
+              >
+                Mientras tú cuidas, <span class="text-brand-teal">UnionMolar responde</span>
+              </h2>
+              <p class="text-shadow-hero mt-5 max-w-prose text-base leading-relaxed text-white/90 sm:text-lg">
+                Horarios, ubicación, servicios y cómo pedir cita. Las consultas
+                habituales encuentran respuesta con la información de tu clínica,
+                sin interrumpir cada conversación en recepción.
+              </p>
+              <p class="text-shadow-hero mt-5 text-base font-semibold text-white">
+                Información de tu clínica. Atención con tu estilo
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="equipo" class="opening-beat" data-opening-message aria-labelledby="equipo-heading">
+          <img
+            data-seq-fallback
+            src={frameAt(1)}
+            alt="La profesional y la paciente miran a la cámara sonrientes al cerrar la consulta"
+            class="opening-beat-fallback opening-beat-fallback--team absolute inset-0 h-full w-full object-cover"
+            width="1920"
+            height="960"
+            loading="lazy"
+            decoding="async"
+          />
+          <div data-seq-fallback class="opening-beat-scrim absolute inset-0" aria-hidden="true"></div>
+
+          <div class="opening-beat-copy container relative z-10 mx-auto w-full min-w-0">
+            <div class="opening-message">
+              <h2
+                id="equipo-heading"
+                class="text-shadow-display font-display text-4xl leading-[1.05] font-semibold text-balance text-white sm:text-5xl lg:text-[3.4rem]"
+              >
+                Un apoyo para tu equipo. Más atención para tus pacientes
+              </h2>
+              <p class="text-shadow-hero mt-5 max-w-prose text-base leading-relaxed text-white/90 sm:text-lg">
+                UnionMolar se encarga de parte de las consultas repetitivas. Tu equipo aporta
+                lo que hace única a tu clínica: criterio, cercanía y trato personal.
+              </p>
+            </div>
+          </div>
+        </section>
       </div>
-    </section>
-
-  <!--
-    THESIS: el recorrido del gabinete enlaza el apoyo administrativo con el humano.
-    OWN-WORLD: fotografía a sangre, Jost, navy y sombras; sin paneles ni tarjetas.
-    STORY: dos mensajes de §4.3–4.4, un solo movimiento reversible al hacer scroll.
-    FIRST VIEWPORT: personas en el plano superior, texto a la izquierda abajo.
-    FORM: continuación del mundo existente; móvil separa imagen y lectura.
-    El vídeo 06.mp4 ilustra atención clínica, no clientes ni una demostración del software.
-  -->
-  <div class="care-story relative">
-    <div class="care-media" data-seq-fallback>
-      <img
-        src={frameAt(0.6)}
-        alt="Una profesional acompaña a su paciente en el gabinete dental"
-        class="care-visual absolute inset-0 h-full w-full object-cover"
-        width="1920" height="960" loading="lazy" decoding="async"
-      />
-      <div class="care-scrim absolute inset-0" aria-hidden="true"></div>
     </div>
-
-    <section id="unionmolar-responde" class="care-beat care-first relative" aria-labelledby="responde-heading">
-      <div class="opening-copy care-copy container relative z-10 mx-auto flex flex-col justify-end px-5 md:px-6">
-        <div class="care-message">
-          <h2 id="responde-heading" class="text-shadow-display font-display text-4xl leading-[1.05] font-semibold text-balance text-white sm:text-5xl lg:text-[3.4rem]">
-            Mientras tú cuidas, <span class="text-brand-teal">UnionMolar responde.</span>
-          </h2>
-          <p class="text-shadow-hero mt-5 text-base leading-relaxed text-white/90 sm:text-lg">
-            Horarios, ubicación, servicios y cómo pedir cita. Las consultas
-            habituales encuentran respuesta con la información de tu clínica,
-            sin interrumpir cada conversación en recepción.
-          </p>
-          <p class="text-shadow-hero mt-5 text-base font-semibold text-white">
-            Información de tu clínica. Atención con tu estilo.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="equipo" class="care-beat care-team relative" aria-labelledby="equipo-heading">
-      <img
-        data-seq-fallback
-        src={frameAt(1)}
-        alt="La profesional y la paciente miran a la cámara sonrientes al cerrar la consulta"
-        class="care-visual absolute inset-0 h-full w-full object-cover"
-        width="1920" height="960" loading="lazy" decoding="async"
-      />
-      <div data-seq-fallback class="care-scrim absolute inset-0" aria-hidden="true"></div>
-      <div class="opening-copy care-copy container relative z-10 mx-auto flex flex-col justify-end px-5 md:px-6">
-        <div class="care-message">
-          <h2 id="equipo-heading" class="text-shadow-display font-display text-4xl leading-[1.05] font-semibold text-balance text-white sm:text-5xl lg:text-[3.4rem]">
-            Un apoyo para tu equipo. Más atención para tus pacientes.
-          </h2>
-          <p class="text-shadow-hero mt-5 text-base leading-relaxed text-white/90 sm:text-lg">
-            UnionMolar se encarga de parte de las consultas repetitivas. Tu equipo aporta
-            lo que hace única a tu clínica: criterio, cercanía y trato personal.
-          </p>
-        </div>
-      </div>
-    </section>
-  </div>
 
   </div>
 
@@ -235,36 +239,40 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
   .opening { display: grid; }
   .opening-media { position: relative; grid-area: 1 / 1; overflow: hidden; }
   .opening-hero { grid-area: 1 / 1; }
-  .opening-patient { grid-area: 2 / 1; }
+  .opening-story { grid-area: 2 / 1; }
   /* Encuadre: el vídeo hace el zoom-out; en vertical el recorte 2:1 es tan
      estrecho que el lienzo debe seguir a los rostros con un paneo suave. */
   .sequence-visual { object-position: var(--sequence-x, 54%) 40%; }
-  .opening-patient-copy { align-items: flex-end; padding-bottom: 5rem; }
-  img[data-seq-fallback] { object-position: var(--sequence-x, 52%) 40%; }
 
-  /* La foto permanece fija; los mensajes conservan su flujo y sus anclas. */
-  .opening[data-seq-active] { display: block; }
-  [data-seq-active] .opening-media { position: sticky; top: 0; height: 100svh; }
-  [data-seq-active] .opening-hero { margin-top: -100svh; }
-  [data-seq-active] .opening-patient { min-height: 150svh; }
-  [data-seq-active] .opening-patient-copy { position: sticky; top: 0; }
-  [data-seq-active] [data-seq-fallback] { display: none; }
-
-  /* Pausas de lectura sobre el mismo recorrido de cámara. */
-  .care-story { display: grid; grid-area: 3 / 1; }
-  .care-media { position: relative; grid-area: 1 / 1; overflow: hidden; }
-  .care-first { grid-area: 1 / 1; }
-  .care-team { grid-area: 2 / 1; }
-  .care-copy { min-height: 100svh; padding-top: 55svh; padding-bottom: 3rem; }
-  .care-message { max-width: 34rem; }
-  .care-visual { object-position: 50% 40%; }
-  .care-scrim {
+  /* Sin JS o con movimiento reducido: pósteres estáticos apilados, cada
+     mensaje con su propia altura de lectura. */
+  .opening-story-stage { position: relative; }
+  .opening-beat { position: relative; display: flex; min-height: 100svh; }
+  .opening-beat-fallback { object-position: 50% 40%; }
+  .opening-beat-fallback--patient { object-position: 52% 40%; }
+  .opening-beat-copy {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    min-height: 100svh;
+    padding: 7rem 1.25rem 4rem;
+  }
+  .opening-message { width: 100%; max-width: 34rem; }
+  .opening-beat-scrim {
     background: linear-gradient(to top, rgba(18, 36, 88, .96), rgba(18, 36, 88, .72) 27%, rgba(18, 36, 88, 0) 64%);
   }
-  [data-seq-active] .care-story { display: block; }
-  [data-seq-active] .care-first { min-height: 150svh; }
-  [data-seq-active] .care-team { min-height: 150svh; }
-  [data-seq-active] .care-copy { position: sticky; top: 0; }
+
+  /* Con JS: una sola pista de 240svh mantiene fija la escena y muestra los
+     tres mensajes en secuencia sobre la misma secuencia de fotogramas. */
+  [data-seq-active] .opening { display: block; }
+  [data-seq-active] .opening-media { position: sticky; top: 0; height: 100svh; }
+  [data-seq-active] .opening-hero { margin-top: -100svh; }
+  [data-seq-active] .opening-story { height: 240svh; }
+  [data-seq-active] .opening-story-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  [data-seq-active] .opening-beat { position: absolute; inset: 0; min-height: 0; opacity: 0; will-change: opacity, transform; }
+  [data-seq-active] .opening-beat-copy { height: 100%; min-height: 0; }
+  [data-seq-active] [data-seq-fallback] { display: none; }
+
   .opening-scrim { opacity: calc(1 - var(--care-tone, 0)); }
   .continuity-scrim {
     opacity: var(--care-tone, 0);
@@ -272,28 +280,34 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
   }
 
   @media (max-width: 1023px) {
+    /* El fallback estático no recibe el paneo: cada fotograma necesita su
+       propio encuadre para no perder a la profesional. */
+    .opening-beat-fallback--care { object-position: 42% 40%; }
+    .opening-beat-fallback--team { object-position: 36% 40%; }
     /* La superficie de lectura queda bajo el plano, sin recortar los rostros. */
-    .care-visual { height: 52svh; }
-    /* El fallback estático no recibe el paneo: estos dos fotogramas
-       necesitan su propio encuadre para no perder a la profesional. */
-    .care-media img { object-position: 42% 40%; }
-    #equipo img[data-seq-fallback] { object-position: 36% 40%; }
-    .care-scrim { background: linear-gradient(to bottom, transparent 35svh, var(--color-ink) 52svh); }
-    .care-copy { padding-top: 52svh; padding-bottom: 2.5rem; }
-    .care-message h2 { font-size: clamp(1.75rem, 7.7vw, 2.4rem); }
+    .opening-beat-scrim,
+    .opening-beat > .scrim-side {
+      background: linear-gradient(to bottom, transparent 35svh, var(--color-ink) 52svh);
+    }
+    .opening-beat-copy { padding-bottom: 2.5rem; }
+    .opening-message h2 { font-size: clamp(1.75rem, 7.7vw, 2.4rem); }
+  }
+
+  @media (max-width: 767px) {
+    /* El lanzador del chat ocupa la esquina inferior derecha. */
+    .opening-beat-copy { padding-bottom: 5.5rem; }
   }
 
   @media (min-width: 768px) {
-    .opening-patient-copy { align-items: center; padding-bottom: 7rem; }
+    .opening-beat-copy { padding-inline: 1.5rem; }
   }
 
   @media (min-width: 1024px) {
     /* En horizontal el cover ya abarca ambas figuras: sin paneo. */
-    .sequence-visual { object-position: 50% 40%; }
-    img[data-seq-fallback] { object-position: 50% 40%; }
+    .sequence-visual,
+    .opening-beat-fallback { object-position: 50% 40%; }
     .opening-hero { align-items: flex-start; }
-    .opening-patient-copy { align-items: flex-start; }
-    .care-copy { justify-content: flex-start; }
+    .opening-beat-copy { align-items: flex-start; padding-top: clamp(9rem, 26svh, 14rem); padding-bottom: 3rem; }
     .opening-copy { padding-top: clamp(9rem, 26svh, 14rem); }
     /* La etiqueta acompaña al titular sin desplazar su anclaje común. */
     [data-hero-copy] { position: relative; }
@@ -314,7 +328,8 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
     const count = Number(section?.dataset.seqCount ?? 0);
     if (!section || !canvas || !poster || !stage || !ctx || count < 2 || !window.createImageBitmap) return;
 
-    const careStory = section.querySelector<HTMLElement>('.care-story');
+    const openingStage = section.querySelector<HTMLElement>('[data-opening-stage]');
+    const beats = Array.from(section.querySelectorAll<HTMLElement>('[data-opening-message]'));
     const source = (i: number) =>
       `${section.dataset.seqBase}/frame-${String(i).padStart(3, '0')}.webp?v=${section.dataset.seqVersion}`;
 
@@ -374,7 +389,7 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
       if (drawn !== target) {
         /* La apertura oscurece su scrim de continuidad al entrar en el
            recorrido de lectura; el footer no tiene esa superposición. */
-        if (careStory) {
+        if (beats.length > 0) {
           const progress = target / (count - 1);
           section.style.setProperty('--care-tone', String(Math.min(1, Math.max(0, (progress - .5) * 5))));
           /* Hitos medidos sobre los fotogramas 0/60/120/180/239 de 06.mp4:
@@ -461,6 +476,30 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
       }
     };
 
+    /* Los tres mensajes comparten la pista fijada: entran y salen según el
+       progreso restante después de que el hero abandone el viewport. */
+    const beatWindows: [number, number, number, number][] = [
+      [0, .07, .27, .36],
+      [.27, .36, .64, .73],
+      [.64, .73, 1, 1],
+    ];
+    const ramp = (value: number, from: number, to: number) =>
+      Math.min(1, Math.max(0, (value - from) / (to - from)));
+    const updateMessages = (progress: number) => {
+      if (!openingStage || beats.length === 0) return;
+      const travel = Math.max(1, section.offsetHeight - stage.offsetHeight);
+      const heroFraction = Math.min(.85, stage.offsetHeight / travel);
+      const q = Math.min(1, Math.max(0, (progress - heroFraction) / (1 - heroFraction)));
+      beats.forEach((beat, i) => {
+        const [inStart, inEnd, outStart, outEnd] = beatWindows[Math.min(i, beatWindows.length - 1)];
+        const enter = ramp(q, inStart, inEnd);
+        const exit = outStart >= outEnd ? 0 : ramp(q, outStart, outEnd);
+        const visible = Math.min(enter, 1 - exit);
+        beat.style.opacity = visible.toFixed(3);
+        beat.style.transform = `translate3d(0, ${((1 - enter) * 10 - exit * 10).toFixed(2)}px, 0)`;
+      });
+    };
+
     section.dataset.seqActive = '';
     const playhead = { progress: 0 };
     const tween = gsap.to(playhead, {
@@ -480,24 +519,12 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
         target = Math.max(0, Math.min(count - 1, target));
         canvas.dataset.targetFrame = String(target);
         draw();
+        updateMessages(playhead.progress);
         decodeNearby();
         download();
       },
     });
-
-    /* El mensaje se retira antes de salir de su zona de contraste;
-       el tramo central deja ver el giro de cámara sin cruzar los rostros. */
-    const copyExits = Array.from(section.querySelectorAll<HTMLElement>('.opening-patient, .care-first'), (beat) => gsap.to(beat.querySelector('[data-seq-copy], .care-message'), {
-      opacity: 0,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: beat,
-        start: 'bottom 110%',
-        end: 'bottom bottom',
-        scrub: true,
-        invalidateOnRefresh: true,
-      },
-    }));
+    updateMessages(playhead.progress);
 
     /* El Hero carga de inmediato; el footer espera a acercarse a un
        viewport para no competir por sus 72 peticiones durante la apertura. */
@@ -529,7 +556,10 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
       controller.abort();
       ro.disconnect();
       observer?.disconnect();
-      copyExits.forEach((exit) => { exit.scrollTrigger?.kill(); exit.kill(); });
+      beats.forEach((beat) => {
+        beat.style.removeProperty('opacity');
+        beat.style.removeProperty('transform');
+      });
       tween.scrollTrigger?.kill();
       tween.kill();
       for (const bitmap of frames.values()) bitmap.close();

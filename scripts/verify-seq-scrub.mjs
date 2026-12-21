@@ -304,7 +304,7 @@ try {
     console.log(`${label}: scrub completo, avance ${down.distinct}/${down.samples}, retroceso ${up.distinct}/${up.samples}, vacíos ${down.blanks + up.blanks}`);
     await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     await waitFor("!document.querySelector('[data-seq-active]')");
-    assert.equal(await evalJS("getComputedStyle(document.querySelector('.care-first .care-message')).opacity"), '1',
+    assert.ok(await evalJS(`[...document.querySelectorAll('.opening-beat')].every(el => getComputedStyle(el).opacity === '1')`),
       'El cambio de preferencia restaura los textos sin recargar');
     await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
   }
@@ -359,23 +359,71 @@ try {
     const active = height >= 600;
     await waitFor(`document.querySelector('.opening[data-scene-seq]').hasAttribute('data-seq-active') === ${active}`);
     assert.equal(await evalJS("document.querySelector('.opening[data-scene-seq]').hasAttribute('data-seq-active')"), active);
-    for (const id of ['unionmolar-responde', 'equipo']) {
-      await evalJS(`scrollTo(0, document.getElementById('${id}').getBoundingClientRect().top + scrollY)`);
-      await sleep(700);
+    if (active) {
+      await waitFor(canvasAtStart);
+      const g = await geometry();
       const layout = await evalJS(`(() => {
-        const section = document.getElementById('${id}');
-        const message = section.querySelector('.care-message');
-        const rect = message.getBoundingClientRect();
-        return { top: rect.top, bottom: rect.bottom, opacity: getComputedStyle(message).opacity,
-          overflow: document.documentElement.scrollWidth > innerWidth,
-          height: section.offsetHeight, content: section.scrollHeight };
+        const section = document.querySelector('${sceneSelector}');
+        const story = section.querySelector('.opening-story');
+        const stage = section.querySelector('[data-opening-stage]');
+        return { height: section.offsetHeight, travel: section.offsetHeight - section.querySelector('[data-seq-stage]').offsetHeight,
+          story: story.offsetHeight, stage: stage.offsetHeight,
+          beats: section.querySelectorAll('[data-opening-message]').length,
+          overflow: document.documentElement.scrollWidth > innerWidth };
       })()`);
       assert.equal(layout.overflow, false);
-      assert.equal(layout.opacity, '1');
-      assert.ok(layout.content <= layout.height + 1, 'El contenido cabe en su sección');
-      if (active) assert.ok(layout.top >= height * .5 && layout.bottom <= height, 'Lectura bajo las personas y dentro del viewport');
-      await shot(`${label}-${id}`);
-      report.push({ label: `${label}-${id}`, ...layout });
+      assert.equal(layout.beats, 3, 'Una sola pista fijada contiene los tres mensajes');
+      assert.ok(Math.abs(layout.height - height * 3.4) <= 2, `La apertura mide 340svh (${layout.height}px para ${height}px)`);
+      assert.ok(Math.abs(layout.travel - height * 2.4) <= 2, `El recorrido útiles es de 240svh (${layout.travel}px)`);
+      assert.ok(Math.abs(layout.stage - height) <= 1, 'La escena de mensajes permanece fijada al viewport');
+      const travel = layout.travel;
+      const heroFraction = height / travel;
+      const scrollQ = (q) => g.top + (heroFraction + q * (1 - heroFraction)) * travel;
+      for (const [beatLabel, q, activeIndex] of [['cada-paciente', .16, 0], ['unionmolar-responde', .5, 1], ['equipo', .85, 2]]) {
+        await evalJS(`scrollTo(0, ${scrollQ(q)})`);
+        await waitFor(`Number(document.querySelectorAll('[data-opening-message]')[${activeIndex}].style.opacity) > .99`);
+        await sleep(450);
+        const beat = await evalJS(`(() => {
+          const beats = [...document.querySelectorAll('[data-opening-message]')];
+          const visible = beats[${activeIndex}];
+          const message = visible.querySelector('.opening-message');
+          const rect = message.getBoundingClientRect();
+          const stageRect = document.querySelector('[data-opening-stage]').getBoundingClientRect();
+          return { opacities: beats.map(el => Number(getComputedStyle(el).opacity)),
+            top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right,
+            stageTop: stageRect.top, stageBottom: stageRect.bottom,
+            overflow: document.documentElement.scrollWidth > innerWidth };
+        })()`);
+        assert.equal(beat.overflow, false);
+        assert.ok(beat.opacities[activeIndex] > .99, `${label}: ${beatLabel} visible en su tramo`);
+        beat.opacities.forEach((value, index) => {
+          if (index !== activeIndex) assert.ok(value < .05, `${label}: ${beatLabel} sin mensajes superpuestos`);
+        });
+        assert.ok(Math.abs(beat.stageTop) <= 1 && Math.abs(beat.stageBottom - height) <= 1,
+          `${label}: la pista de mensajes sigue fijada al viewport`);
+        assert.ok(beat.top >= 0 && beat.bottom <= height + 1,
+          `${label}: ${beatLabel} cabe en el viewport (${Math.round(beat.top)}–${Math.round(beat.bottom)})`);
+        await shot(`${label}-${beatLabel}`);
+        report.push({ label: `${label}-${beatLabel}`, ...layout, ...beat });
+      }
+    } else {
+      for (const id of ['cada-paciente', 'unionmolar-responde', 'equipo']) {
+        await evalJS(`scrollTo(0, document.getElementById('${id}').getBoundingClientRect().top + scrollY)`);
+        await sleep(700);
+        const beat = await evalJS(`(() => {
+          const section = document.getElementById('${id}');
+          const message = section.querySelector('.opening-message');
+          const rect = message.getBoundingClientRect();
+          return { top: rect.top, bottom: rect.bottom, opacity: getComputedStyle(section).opacity,
+            overflow: document.documentElement.scrollWidth > innerWidth,
+            height: section.offsetHeight, content: section.scrollHeight };
+        })()`);
+        assert.equal(beat.overflow, false);
+        assert.equal(beat.opacity, '1');
+        assert.ok(beat.content <= beat.height + 1, 'El contenido cabe en su sección');
+        await shot(`${label}-${id}`);
+        report.push({ label: `${label}-${id}`, ...beat });
+      }
     }
   }
   await setViewport(390, 844);
@@ -441,18 +489,21 @@ try {
       end: document.querySelector('img[data-seq-fallback]').getAttribute('src')
     }))()`);
     assert.equal(fallback.active, false);
-    assert.equal(await evalJS("getComputedStyle(document.querySelector('.care-first .care-message')).opacity"), '1');
+    assert.ok(await evalJS("[...document.querySelectorAll('.opening-beat')].every(el => getComputedStyle(el).opacity === '1')"));
     assert.equal(fallback.height, fallback.viewport * 4);
     assert.ok(fallback.headings.length === 4 && fallback.headings.every(h => h.visible));
     const secondFallback = await evalJS(`(() => {
-      const scene = document.querySelector('.care-story');
-      return { height: scene.offsetHeight, first: scene.querySelector('.care-media img').getAttribute('src'),
-        last: scene.querySelector('img[data-seq-fallback]').getAttribute('src') };
+      const scene = document.querySelector('.opening-story');
+      const beats = scene.querySelectorAll('.opening-beat');
+      return { height: scene.offsetHeight, beats: beats.length,
+        first: beats[0].querySelector('img[data-seq-fallback]').getAttribute('src'),
+        last: beats[beats.length - 1].querySelector('img[data-seq-fallback]').getAttribute('src') };
     })()`);
-    assert.equal(secondFallback.height, fallback.viewport * 2, 'Sin pista ampliada en la pausa de lectura');
-    assert.match(secondFallback.first, /secuencia-04\/frame-143/);
+    assert.equal(secondFallback.beats, 3, 'Los tres mensajes quedan apilados sin JS');
+    assert.equal(secondFallback.height, fallback.viewport * 3, 'Sin pista ampliada en las pausas de lectura');
+    assert.match(secondFallback.first, /secuencia-04\/frame-096/);
     assert.match(secondFallback.last, /secuencia-04\/frame-239/);
-    await evalJS("scrollTo(0, document.querySelector('.care-story').offsetTop)");
+    await evalJS("scrollTo(0, document.querySelector('.opening-story').offsetTop)");
     await shot(`${mode}-02`);
     assert.match(fallback.poster, /secuencia-04\/frame-000\.webp/, 'Sin JS ni motion el póster sigue siendo el fotograma cero del video');
     assert.match(fallback.end, /frame-096/);

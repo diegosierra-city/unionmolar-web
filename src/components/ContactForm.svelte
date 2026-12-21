@@ -76,7 +76,7 @@
   const includesAppointments = $derived(selectedPlan?.prices[country]?.appointmentOperations != null);
 
   const fieldClass =
-    'w-full rounded-[0.9rem] border bg-white px-4 py-3 text-base text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-mist focus:outline-none';
+    'w-full rounded-[10px] border bg-white px-4 py-3 text-base text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-mist focus:outline-none';
   const fieldOk = 'border-ink/20 focus:border-brand-teal-deep focus:shadow-[0_0_0_3px_rgba(12,122,117,0.28)]';
   const fieldBad = 'border-red-500/70 focus:border-red-500 focus:shadow-[0_0_0_3px_rgba(220,38,38,0.18)]';
   const labelClass = 'mb-2 block text-[0.9375rem] font-semibold text-ink';
@@ -291,7 +291,7 @@
   <div
     bind:this={successPanel}
     tabindex="-1"
-    class="rounded-[1.5rem] border border-brand-teal/40 bg-white p-7 text-center shadow-[0_30px_80px_-50px_rgba(18,36,88,0.7)] focus:outline-none md:p-10"
+    class="rounded-[1.25rem] border border-brand-teal/40 bg-white p-7 text-center shadow-[0_30px_80px_-50px_rgba(18,36,88,0.7)] focus:outline-none md:p-10"
     role="status"
     aria-live="polite"
   >
@@ -317,7 +317,7 @@
   </div>
 {:else}
   <form
-    class="rounded-[1.5rem] border border-ink/12 bg-white p-6 shadow-[0_30px_80px_-50px_rgba(18,36,88,0.7)] md:p-9"
+    class="rounded-[1.25rem] border border-ink/12 bg-white p-6 shadow-[0_30px_80px_-50px_rgba(18,36,88,0.7)] md:p-9"
     method="post"
     onsubmit={handleSubmit}
     novalidate
@@ -390,7 +390,7 @@
     </fieldset>
 
     {#if includesAppointments}
-      <div class="mt-5 grid gap-5 rounded-[1rem] bg-ink/[0.03] p-5 sm:grid-cols-2">
+      <div class="mt-5 grid gap-5 rounded-xl bg-ink/[0.03] p-5 sm:grid-cols-2">
         <div>
           <label for="c-agendas-count" class={labelClass}>Profesionales con agenda</label>
           <input id="c-agendas-count" name="agendasCount" type="number" min="1" max="200" step="1" placeholder="3" aria-invalid={Boolean(fieldErrors.agendasCount)} class="{fieldClass} {fieldErrors.agendasCount ? fieldBad : fieldOk}" bind:value={agendasCount} oninput={() => clearFieldError('agendasCount')} />
@@ -410,7 +410,7 @@
 
     <div class="mt-6">
       {#if appliedCoupon}
-        <div class="flex items-center justify-between gap-3 rounded-[1rem] border border-brand-teal/40 bg-brand-teal/[0.08] px-4 py-3">
+        <div class="flex items-center justify-between gap-3 rounded-xl border border-brand-teal/40 bg-brand-teal/[0.08] px-4 py-3">
           <p class="text-[0.9375rem] font-semibold text-brand-deep">Cupón {appliedCoupon} aplicado</p>
           <button type="button" class="text-sm font-semibold text-ink underline underline-offset-2 hover:text-brand-deep" onclick={removeCoupon} disabled={isLoading}>Quitar</button>
         </div>
@@ -434,7 +434,7 @@
             type="button"
             onclick={applyCoupon}
             disabled={couponChecking || !plan || !couponInput.trim()}
-            class="rounded-[0.9rem] border border-brand-teal-deep px-5 py-3 text-[0.9375rem] font-semibold text-brand-deep transition-colors duration-150 hover:bg-brand-teal/10 disabled:cursor-not-allowed disabled:opacity-60"
+            class="rounded-[10px] border border-brand-teal-deep px-5 py-3 text-[0.9375rem] font-semibold text-brand-deep transition-colors duration-150 hover:bg-brand-teal/10 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {couponChecking ? 'Comprobando…' : 'Aplicar'}
           </button>
@@ -447,7 +447,7 @@
       {/if}
     </div>
 
-    <div class="mt-6 rounded-[1rem] border border-brand-teal/30 bg-brand-teal/[0.06] p-5" aria-live="polite">
+    <div class="mt-6 rounded-xl border border-brand-teal/30 bg-brand-teal/[0.06] p-5" aria-live="polite">
       <div class="flex items-center justify-between gap-3">
         <h4 class="font-display text-lg font-semibold text-ink">Resumen del pedido</h4>
         {#if quoteLoading}<span class="text-sm text-mist">Calculando…</span>{/if}
@@ -505,7 +505,7 @@
 
     <div id="form-feedback" bind:this={feedbackPanel} aria-live="polite" class:invisible={status !== STATUS.ERROR}>
       {#if status === STATUS.ERROR}
-        <div class="mt-6 rounded-[1rem] border border-red-300 bg-red-50 p-4 text-sm leading-relaxed text-red-900" role="alert">{formError}</div>
+        <div class="mt-6 rounded-xl border border-red-300 bg-red-50 p-4 text-sm leading-relaxed text-red-900" role="alert">{formError}</div>
       {/if}
     </div>
 

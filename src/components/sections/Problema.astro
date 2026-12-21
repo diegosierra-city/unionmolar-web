@@ -39,7 +39,7 @@
         ))}
       </ul>
 
-      <div class="mt-10 rounded-[1.4rem] bg-ink/[0.04] p-6 md:p-7" data-reveal="up">
+      <div class="mt-10 rounded-2xl bg-ink/[0.04] p-6 md:p-7" data-reveal="up">
         <p class="kicker text-brand-deep">Haz la cuenta con tus números</p>
         <div class="mt-4 flex flex-wrap items-center gap-3">
           <label class="sr-only" for="coste-consultas">
@@ -97,9 +97,9 @@
     </div>
 
     <!-- Transcripción de ejemplo: el producto hablando, no un adjetivo -->
-    <figure class="chat-panel rounded-[1.6rem] p-5 md:p-6" data-transcript data-reveal="soft">
+    <figure class="chat-panel rounded-[1.25rem] p-5 md:p-6" data-transcript data-reveal="soft">
       <figcaption class="flex items-center gap-2.5 border-b border-white/15 pb-4">
-        <span class="gradient-bubble h-2.5 w-2.5 rounded-full" aria-hidden="true"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-brand-teal" aria-hidden="true"></span>
         <span class="text-base font-semibold text-white">
           UnionMolar · Clínica de demostración
         </span>
@@ -137,7 +137,7 @@
           class="bubble bubble-assistant self-start max-w-[92%] gradient-bubble text-ink"
           data-bubble="assistant"
         >
-          <div class="rounded-[1rem] bg-cream p-4">
+          <div class="rounded-lg bg-cream p-4">
             <p class="kicker text-brand-deep">Hora propuesta</p>
             <p class="mt-2 font-display text-lg font-semibold leading-snug text-ink">
               Sábado · 10:30
@@ -146,7 +146,7 @@
               Primera visita y plan de tratamiento · 25 min · Dra. Cifuentes
             </p>
             <span
-              class="mt-3.5 inline-flex items-center gap-2 rounded-full bg-brand-teal-deep px-4 py-2 text-sm font-semibold text-white"
+              class="mt-3.5 inline-flex items-center gap-2 rounded-[10px] bg-brand-teal-deep px-4 py-2 text-sm font-semibold text-white"
             >
               <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
@@ -179,7 +179,7 @@
 <style>
   .calc-input {
     width: 6.5rem;
-    border-radius: 0.9rem;
+    border-radius: 10px;
     border: 1px solid rgb(18 36 88 / 0.22);
     background: var(--color-paper);
     padding: 0.65rem 0.9rem;
@@ -187,7 +187,9 @@
     font-size: 1.25rem;
     font-weight: 600;
     color: var(--color-ink);
-    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    transition:
+      border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .calc-input:hover {

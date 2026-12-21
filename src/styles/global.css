@@ -269,7 +269,7 @@ body {
 
 /* Motivo burbuja: reservado al asistente (demo y transcripciones) */
 .bubble {
-  border-radius: 1.15rem;
+  border-radius: 1.25rem;
   padding: 0.8rem 1.05rem;
   font-size: 1rem;
   line-height: 1.55;

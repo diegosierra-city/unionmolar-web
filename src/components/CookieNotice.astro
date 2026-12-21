@@ -90,10 +90,14 @@
   .cookie-card {
     position: fixed;
     left: 1.25rem;
-    bottom: 1.25rem;
+    bottom: 5.5rem;
     z-index: 40;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.75rem;
+    align-items: center;
     width: min(21.5rem, calc(100vw - 2.5rem));
-    padding: 1.1rem 1.25rem 1.15rem;
+    padding: 1rem;
     border-radius: 1rem;
     background: var(--color-ink);
     color: var(--color-cream);
@@ -104,25 +108,27 @@
       0 22px 44px -18px rgba(18, 36, 88, 0.55);
   }
 
-  /* Por debajo de lg el launcher del chat ocupa la esquina inferior derecha:
-     la tarjeta sube para no taparlo. */
-  @media (max-width: 1023px) {
+  /* El launcher del chat ocupa la esquina inferior derecha: el aviso queda
+     encima en escritorio y a la izquierda con margen en móvil. */
+  @media (min-width: 1024px) {
     .cookie-card {
+      left: auto;
+      right: 1.25rem;
       bottom: 5.5rem;
     }
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .cookie-card {
-      animation: cookie-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: cookie-rise 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .cookie-card[data-leaving] {
       animation: none;
       opacity: 0;
       transform: translateY(0.5rem);
       transition:
-        opacity 220ms ease,
-        transform 220ms ease;
+        opacity 160ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
     }
   }
 
@@ -138,34 +144,40 @@
   }
 
   .cookie-art {
+    grid-row: 1 / span 2;
     display: block;
-    margin: 0 auto 0.35rem;
+    width: 68px;
+    height: 59px;
+    margin: 0;
   }
 
   .cookie-title {
+    align-self: end;
     margin: 0;
     font-family: var(--font-display);
-    font-size: 1.375rem;
+    font-size: 1.15rem;
     font-weight: 600;
     line-height: 1.2;
     letter-spacing: -0.01em;
-    text-align: center;
+    text-align: left;
     color: #fff;
   }
 
   .cookie-text {
-    margin: 0.5rem 0 0;
+    align-self: start;
+    margin: 0.2rem 0 0;
     font-size: 0.875rem;
     line-height: 1.55;
-    text-align: center;
+    text-align: left;
     color: rgba(246, 247, 242, 0.88);
   }
 
   .cookie-actions {
+    grid-column: 1 / -1;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.5rem;
-    margin-top: 1rem;
+    margin-top: 0.75rem;
   }
 
   .cookie-btn {
@@ -174,7 +186,7 @@
     justify-content: center;
     min-height: 2.75rem;
     padding: 0.5rem 0.75rem;
-    border-radius: 999px;
+    border-radius: 10px;
     font-family: var(--font-sans);
     font-size: 0.875rem;
     font-weight: 600;
@@ -183,9 +195,9 @@
     text-decoration: none;
     cursor: pointer;
     transition:
-      background-color 150ms ease,
-      border-color 150ms ease,
-      color 150ms ease;
+      background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .cookie-btn--ghost {
@@ -210,41 +222,6 @@
     background: #4cc9c3;
   }
 
-  /* En móvil la composición pasa a horizontal: apilada tapaba el contenido.
-     Va al final para ganar a las reglas base de arriba. */
-  @media (max-width: 640px) {
-    .cookie-card {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      column-gap: 0.85rem;
-      align-items: center;
-      padding: 0.9rem 1rem 1rem;
-    }
-
-    .cookie-art {
-      grid-row: 1 / span 2;
-      width: 68px;
-      height: 59px;
-      margin: 0;
-    }
-
-    .cookie-title {
-      align-self: end;
-      font-size: 1.15rem;
-      text-align: left;
-    }
-
-    .cookie-text {
-      align-self: start;
-      margin-top: 0.2rem;
-      text-align: left;
-    }
-
-    .cookie-actions {
-      grid-column: 1 / -1;
-      margin-top: 0.85rem;
-    }
-  }
 </style>
 
 <script>
