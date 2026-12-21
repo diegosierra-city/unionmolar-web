@@ -80,7 +80,7 @@
   const fieldOk = 'border-ink/20 focus:border-brand-teal-deep focus:shadow-[0_0_0_3px_rgba(12,122,117,0.28)]';
   const fieldBad = 'border-red-500/70 focus:border-red-500 focus:shadow-[0_0_0_3px_rgba(220,38,38,0.18)]';
   const labelClass = 'mb-2 block text-[0.9375rem] font-semibold text-ink';
-  const hintClass = 'mt-2 text-[0.8125rem] leading-relaxed text-mist';
+  const hintClass = 'mt-2 text-[0.875rem] leading-relaxed text-mist';
   const chipClass =
     'inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-[0.9375rem] font-medium transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-teal-deep has-[:focus-visible]:ring-offset-2';
   const chipOn = 'border-brand-teal-deep bg-brand-teal/12 text-brand-deep';
@@ -467,7 +467,7 @@
             <dd class="font-display text-xl font-semibold tabular-nums text-ink">{formatMoney(quote.totalDueNowCents, quote.currency)}</dd>
           </div>
         </dl>
-        <p class="mt-3 text-[0.8125rem] leading-relaxed text-mist">
+        <p class="mt-3 text-[0.9375rem] leading-relaxed text-mist">
           Impuestos no incluidos; pueden aplicarse según tu país.
           {#if isFreeOrder}
             Tu cupón cubre la puesta en marcha: hoy no hay nada que pagar y el acceso queda activo al enviar el formulario. La primera mensualidad se cobrará al inicio del mes siguiente.
@@ -476,7 +476,7 @@
           {/if}
         </p>
         {#if channel !== 'web'}
-          <p class="mt-2 text-[0.8125rem] leading-relaxed text-mist">
+          <p class="mt-2 text-[0.9375rem] leading-relaxed text-mist">
             La atención por WhatsApp usa la plataforma de WhatsApp Business de Meta, que puede
             aplicar cargos por su uso. Esos costes no están incluidos en la mensualidad ni en el
             total de este pedido: corren por tu cuenta y se repercuten a coste, desglosados en
@@ -484,7 +484,7 @@
           </p>
         {/if}
         {#if !quote.checkoutAvailable && !isFreeOrder}
-          <p class="mt-3 rounded-lg bg-white/70 p-3 text-[0.8125rem] leading-relaxed text-ink">Estamos cambiando nuestro proveedor de pagos para este país. Puedes guardar el pedido sin cargo: tu acceso quedará activo y te enviaremos por correo las instrucciones para pagar.</p>
+          <p class="mt-3 rounded-lg bg-white/70 p-3 text-[0.9375rem] leading-relaxed text-ink">Estamos cambiando nuestro proveedor de pagos para este país. Puedes guardar el pedido sin cargo: tu acceso quedará activo y te enviaremos por correo las instrucciones para pagar.</p>
         {/if}
       {:else if quoteError}
         <p class="mt-3 text-sm text-red-700">{quoteError}</p>
@@ -526,7 +526,7 @@
     </button>
 
     {#if checkoutAvailable && !isFreeOrder}
-      <div class="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[0.8125rem] leading-relaxed text-mist">
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[0.875rem] leading-relaxed text-mist">
         <svg class="h-4 w-4 shrink-0 text-brand-teal-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 3 5 6v5.5c0 4.2 2.9 7.9 7 9.5 4.1-1.6 7-5.3 7-9.5V6l-7-3Z" />
           <path stroke-linecap="round" stroke-linejoin="round" d="m9.5 12 1.8 1.8 3.4-3.6" />
@@ -538,7 +538,7 @@
       </div>
     {/if}
 
-    <p class="mt-4 text-center text-[0.8125rem] leading-relaxed text-mist">
+    <p class="mt-4 text-center text-[0.9375rem] leading-relaxed text-mist">
       Usaremos tus datos para gestionar el pedido y la puesta en marcha. No incluyas información de pacientes.
       Dudas: <a href="mailto:soporte@unionmolar.com" class="underline underline-offset-2 hover:text-brand-deep">soporte@unionmolar.com</a>.
     </p>

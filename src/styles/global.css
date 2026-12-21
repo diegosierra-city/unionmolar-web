@@ -40,6 +40,7 @@
   /* Dúo del logotipo: azul real de la variante oscura + turquesa.
      El azul eléctrico de la versión anterior queda retirado. */
   --color-brand-blue: #2E63B8;
+  --color-brand-blue-light: #8FB4E8;
   --color-brand-teal: #23B2AC;
   /* Azul profundo: único tono azul apto para texto pequeño sobre blanco */
   --color-brand-deep: #1B4E9E;
@@ -75,6 +76,7 @@
 */
 html {
   -webkit-text-size-adjust: 100%;
+  scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
 }
 
 body {
@@ -227,10 +229,10 @@ body {
 
 /* Etiqueta de sección. Uso limitado: una por sección como máximo. */
 .kicker {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 /* Titulares de sección (display) y medida de párrafo */
@@ -334,10 +336,17 @@ body {
   text-underline-offset: 3px;
 }
 
+.legal-table-wrapper {
+  max-inline-size: 100%;
+  margin: 0 0 1.25rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
 .legal-prose table {
   width: 100%;
   border-collapse: collapse;
-  margin: 0 0 1.25rem;
+  margin: 0;
   font-size: 0.95rem;
 }
 
@@ -347,6 +356,13 @@ body {
   padding: 0.55rem 0.7rem;
   text-align: left;
   vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 639px) {
+  .legal-prose table {
+    min-width: 42rem;
+  }
 }
 
 .legal-prose th {

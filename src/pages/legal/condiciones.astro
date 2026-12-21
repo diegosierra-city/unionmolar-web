@@ -45,30 +45,33 @@ import Legal from '../../layouts/Legal.astro';
     </p>
 
     <h2>2. Planes, precios y volúmenes de uso</h2>
-    <table>
-      <thead>
-        <tr>
-          <th scope="col">Plan</th>
-          <th scope="col">Mensualidad</th>
-          <th scope="col">Puesta en marcha (pago único)</th>
-          <th scope="col">Volumen incluido</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Atención (web + WhatsApp)</td>
-          <td>149 €</td>
-          <td>149 €</td>
-          <td>500 conversaciones/mes · 1 clínica</td>
-        </tr>
-        <tr>
-          <td>Atención + Citas</td>
-          <td>249 €</td>
-          <td>249 €</td>
-          <td>1.000 conversaciones y 300 operaciones de cita/mes · 1 agenda conectada</td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="legal-table-wrapper" tabindex="0" role="region" aria-labelledby="tabla-planes">
+      <table>
+        <caption id="tabla-planes" class="sr-only">Planes, precios y volúmenes de uso</caption>
+        <thead>
+          <tr>
+            <th scope="col">Plan</th>
+            <th scope="col">Mensualidad</th>
+            <th scope="col">Puesta en marcha (pago único)</th>
+            <th scope="col">Volumen incluido</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Atención (web + WhatsApp)</td>
+            <td>149 €</td>
+            <td>149 €</td>
+            <td>500 conversaciones/mes · 1 clínica</td>
+          </tr>
+          <tr>
+            <td>Atención + Citas</td>
+            <td>249 €</td>
+            <td>249 €</td>
+            <td>1.000 conversaciones y 300 operaciones de cita/mes · 1 agenda conectada</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
     <p>
       Los importes publicados son los aplicables a los planes estándar de una clínica.
       Los precios se muestran en la web en euros (España), dólares (Estados Unidos) o pesos

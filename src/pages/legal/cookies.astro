@@ -24,26 +24,29 @@ import Legal from '../../layouts/Legal.astro';
       artículo 22.2 de la LSSI-CE por ser necesario para el funcionamiento del Sitio o para
       un servicio solicitado expresamente por el usuario:
     </p>
-    <table>
-      <thead>
-        <tr>
-          <th scope="col">Nombre</th>
-          <th scope="col">Proveedor</th>
-          <th scope="col">Finalidad</th>
-          <th scope="col">Duración</th>
-          <th scope="col">Tipo</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><code>um-cookie-notice-v1</code></td>
-          <td>unionmolar.com (propio)</td>
-          <td>Recordar que has cerrado el aviso de cookies para no volver a mostrarlo.</td>
-          <td>Persistente hasta que la elimines</td>
-          <td>Almacenamiento local técnico</td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="legal-table-wrapper" tabindex="0" role="region" aria-labelledby="tabla-cookies">
+      <table>
+        <caption id="tabla-cookies" class="sr-only">Cookies y almacenamiento técnico utilizado</caption>
+        <thead>
+          <tr>
+            <th scope="col">Nombre</th>
+            <th scope="col">Proveedor</th>
+            <th scope="col">Finalidad</th>
+            <th scope="col">Duración</th>
+            <th scope="col">Tipo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>um-cookie-notice-v1</code></td>
+            <td>unionmolar.com (propio)</td>
+            <td>Recordar que has cerrado el aviso de cookies para no volver a mostrarlo.</td>
+            <td>Persistente hasta que la elimines</td>
+            <td>Almacenamiento local técnico</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
     <p>
       Además, el servidor puede registrar datos técnicos de conexión (como la dirección IP)
       en registros de seguridad y operación; no son cookies ni se usan para perfilarte.

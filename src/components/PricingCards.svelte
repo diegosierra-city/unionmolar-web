@@ -81,7 +81,7 @@
       ></label>
       <header class="px-6 pb-4 pt-6 sm:px-8">
         <h3 id={`plan-name-${plan.key}`} class="pr-8 font-display text-2xl font-medium text-ink">{plan.name}</h3>
-        <p class="mt-2 max-w-md text-sm leading-relaxed text-mist">{plan.description}</p>
+        <p class="mt-2 max-w-md text-[0.9375rem] leading-relaxed text-mist">{plan.description}</p>
       </header>
 
       <div class="flex flex-1 flex-col px-6 pb-6 sm:px-8 sm:pb-8">
@@ -136,7 +136,7 @@
       {/each}
     </ul>
   {/if}
-  <p class="mt-4 max-w-3xl text-sm leading-relaxed text-mist">
+  <p class="mt-4 max-w-3xl text-[0.9375rem] leading-relaxed text-mist">
     Sin permanencia. La puesta en marcha incluye configuración y pruebas hasta el
     inicio del mes siguiente. Después se factura la mensualidad de tu plan por
     adelantado. El alcance y el volumen se fijan antes de pagar.
