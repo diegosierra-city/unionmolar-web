@@ -16,10 +16,14 @@
 >
   <script is:inline>
     /* Se resuelve durante el parseo, antes de pintar la tarjeta: quien ya la
-       cerró no ve un destello. Sin JS el aviso se queda visible. */
+       cerró no ve un destello. En móvil con hero se aplaza hasta que el copy
+       del hero sale de pantalla, para no tapar sus CTA. Sin JS queda visible. */
     try {
+      const notice = document.currentScript?.closest('[data-cookie-notice]');
       if (localStorage.getItem('um-cookie-notice-v1')) {
-        document.currentScript?.closest('[data-cookie-notice]')?.remove();
+        notice?.remove();
+      } else if (window.matchMedia('(max-width: 1023px)').matches && document.querySelector('#inicio [data-hero-copy]')) {
+        notice?.setAttribute('data-awaiting-hero', '');
       }
     } catch {}
   </script>
@@ -106,6 +110,10 @@
     box-shadow:
       0 2px 6px rgba(18, 36, 88, 0.22),
       0 22px 44px -18px rgba(18, 36, 88, 0.55);
+  }
+
+  .cookie-card[data-awaiting-hero] {
+    display: none;
   }
 
   /* El launcher del chat ocupa la esquina inferior derecha: el aviso queda
@@ -228,6 +236,20 @@
   const KEY = 'um-cookie-notice-v1';
   const bar = document.querySelector<HTMLElement>('[data-cookie-notice]');
   const dismiss = document.querySelector<HTMLButtonElement>('[data-cookie-notice-dismiss]');
+
+  if (bar?.hasAttribute('data-awaiting-hero')) {
+    const heroCopy = document.querySelector<HTMLElement>('#inicio [data-hero-copy]');
+    if (heroCopy && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) return;
+        bar.removeAttribute('data-awaiting-hero');
+        observer.disconnect();
+      });
+      observer.observe(heroCopy);
+    } else {
+      bar.removeAttribute('data-awaiting-hero');
+    }
+  }
 
   dismiss?.addEventListener('click', () => {
     try {

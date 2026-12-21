@@ -65,7 +65,7 @@
         value={plan.key}
         aria-labelledby={`plan-name-${plan.key}`}
         checked={active}
-        class="peer absolute right-6 top-7 z-20 h-4 w-4 accent-brand-teal-deep sm:right-8"
+        class="peer absolute right-6 top-7 z-20 h-4 w-4 scroll-mt-28 accent-brand-teal-deep sm:right-8"
         onchange={() => (chosen = plan.key)}
         onkeydown={(event) => {
           if (event.key === 'Enter') {

@@ -310,14 +310,28 @@ const footerLinks = [
       const menu = document.querySelector<HTMLElement>('[data-mobile-nav]');
 
       if (toggle && menu) {
+        const header = toggle.closest('header');
         const setOpen = (open: boolean) => {
           menu.classList.toggle('hidden', !open);
           menu.classList.toggle('flex', open);
           toggle.setAttribute('aria-expanded', String(open));
+          toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
         };
 
         toggle.addEventListener('click', () => {
           setOpen(menu.classList.contains('hidden'));
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key !== 'Escape' || menu.classList.contains('hidden')) return;
+          setOpen(false);
+          toggle.focus();
+        });
+
+        header?.addEventListener('focusout', (event) => {
+          if (menu.classList.contains('hidden')) return;
+          const next = event.relatedTarget as Node | null;
+          if (next && !header.contains(next)) setOpen(false);
         });
 
         // Al elegir una sección se cierra y se hace scroll compensando el header

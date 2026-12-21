@@ -344,6 +344,7 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
     const decoding = new Set<number>();
     const failed = new Set<number>();
     const radius = window.matchMedia('(max-width: 767px)').matches ? 4 : 10;
+    const prefetchRadius = 12;
     let disposed = false;
     let started = false;
     let target = 0;
@@ -452,11 +453,12 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
       }
     };
 
-    /* Cuatro descargas simultáneas, priorizando siempre la posición actual
-       y sus vecinos, también al invertir rápidamente el scroll. */
+    /* Cuatro descargas simultáneas dentro de una ventana alrededor de la
+       posición actual; el scroll la desplaza y el resto no se pide hasta
+       acercarse. */
     const download = () => {
       if (disposed || !started) return;
-      const order = priorities(count - 1);
+      const order = priorities(prefetchRadius);
       while (downloading.size < 4) {
         const i = order.find((n) => !blobs.has(n) && !downloading.has(n) && !failed.has(n));
         if (i === undefined) break;

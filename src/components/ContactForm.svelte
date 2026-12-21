@@ -101,6 +101,15 @@
     if (rect.bottom > window.innerHeight - 12 || rect.top < 88) scrollToTarget(feedbackPanel, 120);
   }
 
+  async function focusFirstInvalid(form) {
+    await tick();
+    const field = form?.querySelector('[aria-invalid="true"]');
+    if (!field) return;
+    const target = field.closest('label') ?? field;
+    scrollToTarget(target, 104);
+    field.focus({ preventScroll: true });
+  }
+
   function openSales(reason) {
     const countryLabel = COUNTRIES.find((item) => item.value === country)?.label ?? country;
     const planLabel = plans.find((item) => item.key === plan)?.shortName ?? 'Aún no lo he decidido';
@@ -223,6 +232,7 @@
 
   async function handleSubmit(event) {
     event.preventDefault();
+    const form = event.currentTarget;
     if (honeypot !== '') {
       await showSuccess();
       return;
@@ -230,7 +240,7 @@
     if (!validate()) {
       formError = 'Revisa los campos señalados.';
       status = STATUS.ERROR;
-      await showError();
+      await focusFirstInvalid(form);
       return;
     }
     if (!quote) {
@@ -336,14 +346,14 @@
       <div class="flex flex-wrap gap-2">
         {#each plans as option}
           <label class="{chipClass} {plan === option.key ? chipOn : chipOff}">
-            <input type="radio" name="plan" value={option.key} class="sr-only" bind:group={plan} onchange={() => clearFieldError('plan')} />
+            <input type="radio" name="plan" value={option.key} class="sr-only" bind:group={plan} onchange={() => clearFieldError('plan')} aria-invalid={Boolean(fieldErrors.plan)} aria-describedby={fieldErrors.plan ? 'c-plan-error' : undefined} />
             {option.shortName}
           </label>
         {/each}
         <button type="button" class="{chipClass} {chipOff}" onclick={() => openSales('indeciso')}>Aún no he decidido</button>
       </div>
       {#if catalogError}<p class="mt-2 text-sm text-red-700">{catalogError}</p>{/if}
-      {#if fieldErrors.plan}<p class="mt-2 text-sm text-red-700">{fieldErrors.plan}</p>{/if}
+      {#if fieldErrors.plan}<p id="c-plan-error" class="mt-2 text-sm text-red-700">{fieldErrors.plan}</p>{/if}
     </fieldset>
 
     <div class="mt-6 grid gap-5 sm:grid-cols-2">
@@ -356,23 +366,23 @@
       </div>
       <div>
         <label for="c-name" class={labelClass}>Nombre <span class="text-brand-deep">*</span></label>
-        <input id="c-name" name="name" required autocomplete="name" placeholder="María López" aria-invalid={Boolean(fieldErrors.name)} class="{fieldClass} {fieldErrors.name ? fieldBad : fieldOk}" bind:value={name} oninput={() => clearFieldError('name')} />
-        {#if fieldErrors.name}<p class="mt-2 text-sm text-red-700">{fieldErrors.name}</p>{/if}
+        <input id="c-name" name="name" required autocomplete="name" placeholder="María López" aria-invalid={Boolean(fieldErrors.name)} aria-describedby={fieldErrors.name ? 'c-name-error' : undefined} class="{fieldClass} {fieldErrors.name ? fieldBad : fieldOk}" bind:value={name} oninput={() => clearFieldError('name')} />
+        {#if fieldErrors.name}<p id="c-name-error" class="mt-2 text-sm text-red-700">{fieldErrors.name}</p>{/if}
       </div>
       <div>
         <label for="c-clinic" class={labelClass}>Clínica <span class="text-brand-deep">*</span></label>
-        <input id="c-clinic" name="clinic" required autocomplete="organization" placeholder="Clínica Dental López" aria-invalid={Boolean(fieldErrors.clinic)} class="{fieldClass} {fieldErrors.clinic ? fieldBad : fieldOk}" bind:value={clinic} oninput={() => clearFieldError('clinic')} />
-        {#if fieldErrors.clinic}<p class="mt-2 text-sm text-red-700">{fieldErrors.clinic}</p>{/if}
+        <input id="c-clinic" name="clinic" required autocomplete="organization" placeholder="Clínica Dental López" aria-invalid={Boolean(fieldErrors.clinic)} aria-describedby={fieldErrors.clinic ? 'c-clinic-error' : undefined} class="{fieldClass} {fieldErrors.clinic ? fieldBad : fieldOk}" bind:value={clinic} oninput={() => clearFieldError('clinic')} />
+        {#if fieldErrors.clinic}<p id="c-clinic-error" class="mt-2 text-sm text-red-700">{fieldErrors.clinic}</p>{/if}
       </div>
       <div>
         <label for="c-email" class={labelClass}>Correo profesional <span class="text-brand-deep">*</span></label>
-        <input id="c-email" name="email" type="email" required autocomplete="email" placeholder="maria@tuclinica.es" aria-invalid={Boolean(fieldErrors.email)} class="{fieldClass} {fieldErrors.email ? fieldBad : fieldOk}" bind:value={email} oninput={() => clearFieldError('email')} />
-        {#if fieldErrors.email}<p class="mt-2 text-sm text-red-700">{fieldErrors.email}</p>{/if}
+        <input id="c-email" name="email" type="email" required autocomplete="email" placeholder="maria@tuclinica.es" aria-invalid={Boolean(fieldErrors.email)} aria-describedby={fieldErrors.email ? 'c-email-error' : undefined} class="{fieldClass} {fieldErrors.email ? fieldBad : fieldOk}" bind:value={email} oninput={() => clearFieldError('email')} />
+        {#if fieldErrors.email}<p id="c-email-error" class="mt-2 text-sm text-red-700">{fieldErrors.email}</p>{/if}
       </div>
       <div>
         <label for="c-phone" class={labelClass}>Teléfono <span class="font-normal text-mist">(opcional)</span></label>
-        <input id="c-phone" name="phone" type="tel" autocomplete="tel" placeholder="+34 600 000 000" aria-invalid={Boolean(fieldErrors.phone)} class="{fieldClass} {fieldErrors.phone ? fieldBad : fieldOk}" bind:value={phone} oninput={() => clearFieldError('phone')} />
-        {#if fieldErrors.phone}<p class="mt-2 text-sm text-red-700">{fieldErrors.phone}</p>{/if}
+        <input id="c-phone" name="phone" type="tel" autocomplete="tel" placeholder="+34 600 000 000" aria-invalid={Boolean(fieldErrors.phone)} aria-describedby={fieldErrors.phone ? 'c-phone-error' : undefined} class="{fieldClass} {fieldErrors.phone ? fieldBad : fieldOk}" bind:value={phone} oninput={() => clearFieldError('phone')} />
+        {#if fieldErrors.phone}<p id="c-phone-error" class="mt-2 text-sm text-red-700">{fieldErrors.phone}</p>{/if}
       </div>
     </div>
 
@@ -393,8 +403,8 @@
       <div class="mt-5 grid gap-5 rounded-xl bg-ink/[0.03] p-5 sm:grid-cols-2">
         <div>
           <label for="c-agendas-count" class={labelClass}>Profesionales con agenda</label>
-          <input id="c-agendas-count" name="agendasCount" type="number" min="1" max="200" step="1" placeholder="3" aria-invalid={Boolean(fieldErrors.agendasCount)} class="{fieldClass} {fieldErrors.agendasCount ? fieldBad : fieldOk}" bind:value={agendasCount} oninput={() => clearFieldError('agendasCount')} />
-          {#if fieldErrors.agendasCount}<p class="mt-2 text-sm text-red-700">{fieldErrors.agendasCount}</p>{/if}
+          <input id="c-agendas-count" name="agendasCount" type="number" min="1" max="200" step="1" placeholder="3" aria-invalid={Boolean(fieldErrors.agendasCount)} aria-describedby={fieldErrors.agendasCount ? 'c-agendas-count-error' : undefined} class="{fieldClass} {fieldErrors.agendasCount ? fieldBad : fieldOk}" bind:value={agendasCount} oninput={() => clearFieldError('agendasCount')} />
+          {#if fieldErrors.agendasCount}<p id="c-agendas-count-error" class="mt-2 text-sm text-red-700">{fieldErrors.agendasCount}</p>{/if}
         </div>
         <div>
           <label for="c-software" class={labelClass}>Programa de gestión</label>
@@ -494,14 +504,14 @@
     </div>
 
     <label class="mt-6 flex items-start gap-3 text-[0.9375rem] leading-relaxed text-ink">
-      <input type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-brand-teal-deep" bind:checked={termsAccepted} onchange={() => clearFieldError('terms')} />
+      <input type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-brand-teal-deep" bind:checked={termsAccepted} onchange={() => clearFieldError('terms')} aria-invalid={Boolean(fieldErrors.terms)} aria-describedby={fieldErrors.terms ? 'c-terms-error' : undefined} />
       <span>
         Acepto las <a href="/legal/condiciones" class="underline underline-offset-2 hover:text-brand-deep">Condiciones del servicio</a>,
         la <a href="/legal/privacidad" class="underline underline-offset-2 hover:text-brand-deep">Política de privacidad</a>
         y el pedido con el importe indicado.
       </span>
     </label>
-    {#if fieldErrors.terms}<p class="mt-2 text-sm text-red-700">{fieldErrors.terms}</p>{/if}
+    {#if fieldErrors.terms}<p id="c-terms-error" class="mt-2 text-sm text-red-700">{fieldErrors.terms}</p>{/if}
 
     <div id="form-feedback" bind:this={feedbackPanel} aria-live="polite" class:invisible={status !== STATUS.ERROR}>
       {#if status === STATUS.ERROR}
