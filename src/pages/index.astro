@@ -66,53 +66,47 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
         <div class="max-w-md lg:max-w-xl" data-hero-copy>
           <!-- Etiqueta: deja clara la categoría del producto -->
           <p
-            class="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-brand-teal/50 bg-ink/45 px-4 py-2 text-[0.8125rem] font-semibold tracking-[0.1em] text-brand-teal uppercase shadow-lg shadow-ink/30 backdrop-blur-sm sm:text-[0.875rem] sm:tracking-[0.12em]"
+            class="text-shadow-hero text-sm font-medium text-white/90"
           >
-            <span class="h-1.5 w-1.5 rounded-full bg-brand-teal" aria-hidden="true"></span>
             Asistente de IA para clínicas dentales
           </p>
 
           <h1
             class="text-shadow-display mt-5 font-display text-[2.35rem] leading-[1.05] font-semibold text-white sm:text-5xl lg:text-[3.6rem]"
           >
-            Lo más importante son <span class="text-brand-teal">tus pacientes</span>.
+            Consultas de tu clínica, atendidas en <span class="text-brand-teal">web y WhatsApp</span>
           </h1>
 
           <p class="text-shadow-hero mt-5 text-base leading-relaxed text-white/90 sm:text-lg">
-            UnionMolar responde consultas administrativas en tu web y WhatsApp con
-            la información de tu clínica. Añade el calendario de citas para
-            ofrecer horas disponibles y dejar que el paciente confirme su reserva.
+            UnionMolar responde consultas administrativas con la información de tu
+            clínica, mientras tu equipo atiende a los pacientes. Añade el calendario
+            opcional para consultar disponibilidad y reservar con confirmación del paciente.
           </p>
 
           <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href="#demo"
-              class="gradient-cta rounded-full px-7 py-3.5 text-center font-semibold text-white shadow-lg shadow-brand-teal/25 transition-transform hover:scale-[1.03]"
+              class="cta-primary px-6 py-3 text-center font-semibold"
             >
               Probar la demo
             </a>
             <a
               href="#precios"
-              class="rounded-full border border-white/60 bg-ink/30 px-7 py-3.5 text-center font-semibold text-white shadow-lg shadow-ink/30 backdrop-blur-sm transition-colors hover:bg-ink/50"
+              class="cta-secondary border border-white/60 bg-ink/30 px-6 py-3 text-center font-semibold text-white hover:bg-ink/50"
             >
               Ver precios
             </a>
           </div>
 
           <p class="text-shadow-hero mt-4 text-sm text-white/80">
-            Demo real en esta página, con una clínica ficticia. Sin registro.
-          </p>
-
-          <p class="text-shadow-hero mt-5 text-sm font-medium tracking-wide text-white/75">
-            Web y WhatsApp · Calendario de citas opcional ·
-            Puesta en marcha acompañada
+            Demo con una clínica ficticia · Sin registro
           </p>
 
           <!-- Invitación al scroll -->
           <p class="text-shadow-hero mt-7 flex items-center gap-2 text-sm font-medium text-white/85">
             Descubre cómo puede ayudar a tu equipo.
             <svg
-              class="cue-drift h-4 w-4 text-brand-teal"
+              class="h-4 w-4 text-brand-teal"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -252,7 +246,7 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
   .opening[data-seq-active] { display: block; }
   [data-seq-active] .opening-media { position: sticky; top: 0; height: 100svh; }
   [data-seq-active] .opening-hero { margin-top: -100svh; }
-  [data-seq-active] .opening-patient { min-height: 200svh; }
+  [data-seq-active] .opening-patient { min-height: 150svh; }
   [data-seq-active] .opening-patient-copy { position: sticky; top: 0; }
   [data-seq-active] [data-seq-fallback] { display: none; }
 
@@ -268,8 +262,8 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
     background: linear-gradient(to top, rgba(18, 36, 88, .96), rgba(18, 36, 88, .72) 27%, rgba(18, 36, 88, 0) 64%);
   }
   [data-seq-active] .care-story { display: block; }
-  [data-seq-active] .care-first { min-height: 200svh; }
-  [data-seq-active] .care-team { min-height: 200svh; }
+  [data-seq-active] .care-first { min-height: 150svh; }
+  [data-seq-active] .care-team { min-height: 150svh; }
   [data-seq-active] .care-copy { position: sticky; top: 0; }
   .opening-scrim { opacity: calc(1 - var(--care-tone, 0)); }
   .continuity-scrim {
@@ -498,7 +492,7 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
       ease: 'none',
       scrollTrigger: {
         trigger: beat,
-        start: 'bottom 120%',
+        start: 'bottom 110%',
         end: 'bottom bottom',
         scrub: true,
         invalidateOnRefresh: true,

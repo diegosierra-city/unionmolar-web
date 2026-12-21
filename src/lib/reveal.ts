@@ -33,29 +33,28 @@ const VARIANTS: Record<string, Variant> = {
   soft: {
     from: { opacity: 0 },
     to: { opacity: 1 },
-    duration: 0.7,
+    duration: 0.2,
   },
   up: {
-    from: { opacity: 0, y: 26 },
+    from: { opacity: 0, y: 6 },
     to: { opacity: 1, y: 0 },
-    duration: 0.85,
+    duration: 0.24,
   },
   rise: {
-    from: { opacity: 0, y: 48 },
+    from: { opacity: 0, y: 8 },
     to: { opacity: 1, y: 0 },
-    duration: 1,
+    duration: 0.28,
   },
-  /* Revelado por máscara: el titular sube tras un borde recortado */
   mask: {
-    from: { clipPath: 'inset(0 0 101% 0)', y: 18 },
-    to: { clipPath: 'inset(0 0 0% 0)', y: 0 },
-    duration: 1,
+    from: { opacity: 0, y: 4 },
+    to: { opacity: 1, y: 0 },
+    duration: 0.28,
     start: 'top 92%',
   },
   rule: {
     from: { scaleX: 0, opacity: 0 },
     to: { scaleX: 1, opacity: 1 },
-    duration: 0.9,
+    duration: 0.24,
   },
 };
 
@@ -83,7 +82,7 @@ export function initReveals(scope: ParentNode = document): Disposer {
     track(
       gsap.fromTo(target, variant.from, {
         ease: EASE,
-        duration: variant.duration ?? 0.85,
+        duration: variant.duration ?? 0.24,
         immediateRender: false,
         clearProps: CLEANUP_PROPS,
         ...variant.to,
@@ -98,12 +97,13 @@ export function initReveals(scope: ParentNode = document): Disposer {
 
   /* ---- Revelados por variante ---------------------------------------- */
   scope.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+    if (el.parentElement?.closest('[data-reveal]')) return;
     const name = el.dataset.reveal ?? 'up';
 
     if (name === 'list') {
       const items = Array.from(el.querySelectorAll<HTMLElement>('[data-reveal-item]'));
       if (!items.length) return;
-      reveal(items, VARIANTS.up, el, { stagger: 0.09 });
+      reveal(items, VARIANTS.up, el, { stagger: { amount: 0.12 } });
       return;
     }
 
@@ -121,17 +121,16 @@ export function initReveals(scope: ParentNode = document): Disposer {
     if (!bubbles.length) return;
 
     bubbles.forEach((bubble, index) => {
-      const side = bubble.dataset.bubble === 'patient' ? 'right bottom' : 'left bottom';
       reveal(
         bubble,
         {
-          from: { opacity: 0, y: 18, scale: 0.96, transformOrigin: side },
-          to: { opacity: 1, y: 0, scale: 1 },
-          duration: 0.5,
+          from: { opacity: 0, y: 4 },
+          to: { opacity: 1, y: 0 },
+          duration: 0.24,
           start: 'top 84%',
         },
         panel,
-        { ease: 'power2.out', delay: index * 0.4 },
+        { delay: Math.min(index * 0.08, 0.48) },
       );
     });
   });
@@ -150,25 +149,24 @@ export function initReveals(scope: ParentNode = document): Disposer {
           trigger: scene,
           start: 'top 78%',
           end: 'bottom 62%',
-          scrub: 0.6,
+          scrub: 0.2,
         },
       })
         .to(veilOff, { opacity: 0.62, ease: 'none' }, 0)
         .fromTo(veilOn, { opacity: 0.55 }, { opacity: 0, ease: 'none' }, 0)
-        .fromTo(panelOn, { y: 26 }, { y: 0, ease: 'none' }, 0),
+        .fromTo(panelOn, { y: 8 }, { y: 0, ease: 'none' }, 0),
     );
 
     if (reply) {
       reveal(
         reply,
         {
-          from: { opacity: 0, y: 16, scale: 0.97, transformOrigin: 'left bottom' },
-          to: { opacity: 1, y: 0, scale: 1 },
-          duration: 0.55,
+          from: { opacity: 0, y: 4 },
+          to: { opacity: 1, y: 0 },
+          duration: 0.24,
           start: 'top 70%',
         },
         reply,
-        { ease: 'power2.out' },
       );
     }
   });

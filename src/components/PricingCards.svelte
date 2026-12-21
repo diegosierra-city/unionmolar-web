@@ -20,6 +20,8 @@
   }
 
   const selected = $derived(chosen || defaultKey(plans));
+  const commonFeatures = $derived(plans[0]?.features.filter((feature) =>
+    plans.every((plan) => plan.features.includes(feature))) ?? []);
 
   function amount(cents, currency) {
     const digits = currency === 'COP' ? 0 : 2;
@@ -29,35 +31,7 @@
     }).format(cents / 100);
   }
 
-  function planClasses(active) {
-    return active
-      ? 'flex cursor-pointer flex-col overflow-hidden rounded-[1.5rem] border border-ink/70 bg-white shadow-[0_20px_45px_-32px_rgba(18,36,88,0.5)] transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgba(18,36,88,0.55)]'
-      : 'flex cursor-pointer flex-col overflow-hidden rounded-[1.5rem] border border-ink/15 bg-white shadow-[0_20px_45px_-32px_rgba(18,36,88,0.5)] transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgba(18,36,88,0.55)]';
-  }
-
-  function headerClasses(active) {
-    return active
-      ? 'px-6 pb-7 pt-6 sm:px-8 sm:pb-8 sm:pt-7 bg-ink text-white'
-      : 'px-6 pb-7 pt-6 sm:px-8 sm:pb-8 sm:pt-7 bg-ink/[0.05] text-ink';
-  }
-
-  function descClasses(active) {
-    return active
-      ? 'mt-2 max-w-md text-sm leading-relaxed text-white/75'
-      : 'mt-2 max-w-md text-sm leading-relaxed text-mist';
-  }
-
-  function chipClasses(active) {
-    return active
-      ? 'inline-block rounded-full border border-brand-teal/60 px-3 py-1 text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-brand-teal'
-      : 'inline-block rounded-full border border-brand-deep/40 px-3 py-1 text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-brand-deep';
-  }
-
-  function ctaClasses(active) {
-    return active
-      ? 'mt-7 flex items-center justify-center gap-2 rounded-full bg-brand-deep px-5 py-3.5 text-center font-semibold text-white transition-colors hover:bg-ink'
-      : 'mt-7 flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3.5 text-center font-semibold text-white transition-colors hover:bg-brand-deep';
-  }
+  const ctaClasses = 'cta-primary relative z-20 flex items-center justify-center gap-2 px-5 py-3 text-center font-semibold';
 
   onMount(() => {
     const match = location.hash.match(/[?&]plan=([\w-]+)/);
@@ -74,84 +48,98 @@
     {@const price = plan.prices[country]}
     {@const currency = currencyForCountry(country)}
     {@const active = plan.key === selected}
+    {@const volumeFeatures = [
+      `${price.conversations}conversacionesalmes`,
+      `${price.appointmentOperations}operacionesdecitaalmes`,
+    ]}
+    {@const details = plan.features.filter((feature) =>
+      !commonFeatures.includes(feature) && !volumeFeatures.includes(feature.replace(/[.,\s]/g, '')))}
     <article
       data-reveal="up"
-      role="radio"
-      aria-checked={active}
-      tabindex="0"
-      class={planClasses(active)}
-      onclick={() => (chosen = plan.key)}
-      onkeydown={(event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          chosen = plan.key;
-        }
-      }}
+      class={`relative flex min-w-0 flex-col rounded-2xl border bg-white transition-colors duration-150 ${active ? 'border-brand-teal-deep' : 'border-ink/15 hover:border-ink/40'}`}
     >
-      <header class={headerClasses(active)}>
-        <h3 class="font-display text-2xl font-semibold">{plan.name}</h3>
-        <p class={descClasses(active)}>{plan.description}</p>
+      <input
+        type="radio"
+        name="unionmolar-plan"
+        id={`plan-${plan.key}`}
+        value={plan.key}
+        aria-labelledby={`plan-name-${plan.key}`}
+        checked={active}
+        class="peer absolute right-6 top-7 z-20 h-4 w-4 accent-brand-teal-deep sm:right-8"
+        onchange={() => (chosen = plan.key)}
+        onkeydown={(event) => {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            chosen = plan.key;
+          }
+        }}
+      />
+      <label
+        for={`plan-${plan.key}`}
+        aria-label={`Seleccionar ${plan.name}`}
+        class="absolute inset-0 z-10 cursor-pointer rounded-2xl peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-brand-teal-deep"
+      ></label>
+      <header class="px-6 pb-4 pt-6 sm:px-8">
+        <h3 id={`plan-name-${plan.key}`} class="pr-8 font-display text-2xl font-medium text-ink">{plan.name}</h3>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-mist">{plan.description}</p>
       </header>
 
       <div class="flex flex-1 flex-col px-6 pb-6 sm:px-8 sm:pb-8">
-        <p class="mt-7">
-          <span class={chipClasses(active)}>{currency}</span>
-        </p>
-        <p class="mt-3 flex flex-wrap items-baseline gap-x-3">
-          <span class="font-display text-[2.75rem] font-semibold leading-none tracking-tight tabular-nums sm:text-5xl">{amount(price.monthlyCents, currency)}</span>
+        <p class="flex flex-wrap items-baseline gap-x-2">
+          <span class="text-base text-mist">{currency}</span>
+          <span class="font-display text-[2.75rem] font-medium leading-none tracking-tight tabular-nums sm:text-5xl">{amount(price.monthlyCents, currency)}</span>
           <span class="text-base text-mist">/ mes</span>
         </p>
 
-        <dl class="mt-6 border-t border-dashed border-ink/25 pt-4">
+        <dl class="mt-6 space-y-3 border-t border-ink/12 pt-4 text-base">
           <div class="flex items-baseline justify-between gap-4">
-            <dt class="text-base text-mist">Puesta en marcha</dt>
-            <dd class="text-base font-semibold tabular-nums">{formatMoney(price.setupCents, currency)}</dd>
+            <dt class="text-mist">Puesta en marcha</dt>
+            <dd class="text-right font-medium tabular-nums">{formatMoney(price.setupCents, currency)}</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="text-mist">Conversaciones / mes</dt>
+            <dd class="text-right font-medium tabular-nums">{price.conversations.toLocaleString('es-ES')}</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="text-mist">Operaciones de cita / mes</dt>
+            <dd class="text-right font-medium tabular-nums">{price.appointmentOperations === null ? 'No incluye' : price.appointmentOperations.toLocaleString('es-ES')}</dd>
           </div>
         </dl>
-        <p class="mt-2 text-sm leading-relaxed text-mist">
-          Incluye configuración y pruebas hasta el inicio del mes siguiente. Después,
-          {formatMoney(price.monthlyCents, currency)} al mes por adelantado.
-        </p>
 
-        <div class="mt-6 grid grid-cols-2 gap-x-5 gap-y-4 rounded-2xl bg-ink/[0.05] px-5 py-5">
-          <div>
-            <p class="text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-mist">Conversaciones / mes</p>
-            <p class="mt-1 font-display text-xl font-semibold tabular-nums">{price.conversations.toLocaleString('es-ES')}</p>
-          </div>
-          <div>
-            <p class="text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-mist">Operaciones de cita</p>
-            <p class="mt-1 font-display text-xl font-semibold tabular-nums">{price.appointmentOperations === null ? 'No incluye' : price.appointmentOperations.toLocaleString('es-ES')}</p>
-          </div>
-          <div>
-            <p class="text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-mist">Canales</p>
-            <p class="mt-1 text-base font-semibold">Web + WhatsApp</p>
-          </div>
-          <div>
-            <p class="text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-mist">Permanencia</p>
-            <p class="mt-1 text-base font-semibold">Sin permanencia</p>
-          </div>
+        {#if details.length}
+          <ul class="mt-6 space-y-3 border-t border-ink/12 pt-4">
+            {#each details as feature}
+              <li class="flex items-start gap-2 text-base leading-snug">
+                <svg class="mt-1 h-4 w-4 shrink-0 text-mist" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
+                <span>{feature}</span>
+              </li>
+            {/each}
+          </ul>
+        {/if}
+
+        <div class="mt-auto pt-6">
+          <a href={`#contacto?plan=${encodeURIComponent(plan.key)}`} class={ctaClasses} onclick={() => (chosen = plan.key)}>
+            Contratar {plan.shortName}
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg>
+          </a>
         </div>
-
-        <ul class="mt-7 space-y-3.5 border-t border-ink/12 pt-6">
-          {#each plan.features as feature}
-            <li class="flex items-start gap-3 text-base leading-snug">
-              <svg class="mt-1 h-4 w-4 shrink-0 text-brand-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
-              <span>{feature}</span>
-            </li>
-          {/each}
-        </ul>
-
-        <p class="mt-6 flex items-start gap-2.5 text-sm font-semibold leading-snug text-brand-deep">
-          <svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
-          Alcance y volumen fijados antes de pagar.
-        </p>
-
-        <a href={`#contacto?plan=${encodeURIComponent(plan.key)}`} class={ctaClasses(active)}>
-          Contratar {plan.shortName}
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg>
-        </a>
       </div>
     </article>
   {/each}
+</div>
+<div class="mt-6 border-t border-ink/12 pt-6">
+  {#if commonFeatures.length}
+    <p class="text-sm font-medium text-ink">Incluido en ambos planes</p>
+    <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-mist">
+      {#each commonFeatures as feature}
+        <li>{feature}</li>
+      {/each}
+    </ul>
+  {/if}
+  <p class="mt-4 max-w-3xl text-sm leading-relaxed text-mist">
+    Sin permanencia. La puesta en marcha incluye configuración y pruebas hasta el
+    inicio del mes siguiente. Después se factura la mensualidad de tu plan por
+    adelantado. El alcance y el volumen se fijan antes de pagar.
+  </p>
 </div>
 {#if catalogError}<p class="mt-4 text-sm text-red-700" role="status">{catalogError}</p>{/if}

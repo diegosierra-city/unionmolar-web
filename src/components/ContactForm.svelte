@@ -295,7 +295,7 @@
     role="status"
     aria-live="polite"
   >
-    <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full gradient-cta text-white" aria-hidden="true">
+    <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-teal-deep text-white" aria-hidden="true">
       <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" /></svg>
     </span>
     <h3 class="mt-5 font-display text-2xl font-semibold text-ink">{accessActive ? 'Acceso activado' : 'Pedido guardado'}</h3>
@@ -512,7 +512,7 @@
     <button
       type="submit"
       disabled={isLoading || !quote || quoteLoading}
-      class="gradient-cta mt-7 w-full rounded-full px-8 py-4 font-semibold text-white shadow-lg shadow-brand-teal/25 transition-transform duration-150 hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
+      class="cta-primary mt-7 w-full px-8 py-4 font-semibold disabled:cursor-not-allowed disabled:opacity-60"
     >
       {#if isLoading}
         <span class="inline-flex items-center justify-center gap-2"><span class="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true"></span> Preparando tu pedido…</span>

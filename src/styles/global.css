@@ -106,10 +106,22 @@ body {
    Utilidades de marca
    ============================================ */
 
-/* Superficie de acción principal (CTA): acento azul -> turquesa en tonos
-   profundos para que el texto blanco mantenga contraste AA. */
-.gradient-cta {
-  background: linear-gradient(135deg, var(--color-brand-blue-deep) 0%, var(--color-brand-teal-deep) 100%);
+.cta-primary,
+.cta-secondary {
+  min-height: 44px;
+  border-radius: 10px;
+  transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-primary {
+  background-color: var(--color-brand-teal-deep);
+  color: white;
+}
+
+.cta-primary:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-brand-teal-deep) 88%, var(--color-ink));
 }
 
 /* Superficie del motivo burbuja (demo / asistente) */
@@ -176,23 +188,6 @@ body {
   text-shadow:
     0 2px 6px rgba(18, 36, 88, 0.8),
     0 6px 34px rgba(18, 36, 88, 0.55);
-}
-
-/* Invitación al scroll: deriva suave (sin rebote) */
-@keyframes cue-drift {
-  0%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.9;
-  }
-  50% {
-    transform: translateY(6px);
-    opacity: 0.45;
-  }
-}
-
-.cue-drift {
-  animation: cue-drift 2.2s ease-in-out infinite;
 }
 
 /* ============================================

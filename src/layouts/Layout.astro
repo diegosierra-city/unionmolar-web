@@ -139,7 +139,7 @@ const footerLinks = [
           <li>
             <a
               href="#demo"
-              class="gradient-cta whitespace-nowrap rounded-full px-5 py-2.5 font-semibold text-white transition-transform hover:scale-[1.03]"
+              class="cta-primary inline-flex items-center whitespace-nowrap px-5 py-2.5 font-semibold"
             >
               Probar la demo
             </a>
@@ -148,7 +148,7 @@ const footerLinks = [
 
         <button
           type="button"
-          class="text-ink lg:hidden"
+          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ink lg:hidden"
           aria-label="Abrir menú"
           aria-expanded="false"
           aria-controls="mobile-nav"
@@ -179,7 +179,7 @@ const footerLinks = [
           </a>
         </li>
         <li class="mt-2 px-3">
-          <a href="#demo" class="gradient-cta block rounded-full px-5 py-3 text-center font-semibold text-white">
+          <a href="#demo" class="cta-primary block px-5 py-3 text-center font-semibold">
             Probar la demo
           </a>
         </li>
@@ -276,7 +276,7 @@ const footerLinks = [
       .footer-scrim {
         background: linear-gradient(to bottom, rgba(18, 36, 88, .14), transparent 32%, rgba(18, 36, 88, .92) 76%, var(--color-ink));
       }
-      .footer-scene[data-seq-active] { min-height: 250svh; }
+      .footer-scene[data-seq-active]::after { content: ''; display: block; height: 50svh; }
       .footer-scene[data-seq-active] .footer-stage { position: sticky; top: 0; }
       @media (max-width: 1023px) {
         .footer-stage { align-items: flex-start; }

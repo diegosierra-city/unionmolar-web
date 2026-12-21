@@ -12,7 +12,7 @@
   <div class="shell grid gap-12 lg:grid-cols-12 lg:gap-16">
     <div class="lg:col-span-6">
       <h2 class="heading-section text-ink" data-reveal="mask">
-        Tu día no tiene más horas. Tus pacientes, más preguntas.
+        Las consultas se acumulan mientras atiendes
       </h2>
       <p class="prose-measure mt-6 text-mist" data-reveal="up">
         El teléfono suena durante un tratamiento. Un WhatsApp llega a las 22:14.
@@ -29,9 +29,9 @@
     <div class="lg:col-span-6 lg:pt-4">
       <ul data-reveal="list">
         {[
-          '¿Cuántas consultas no pudiste atender la semana pasada?',
-          '¿Cuántas de ellas eran un paciente nuevo buscando una clínica que respondiera?',
-          '¿Dónde reservó quien no obtuvo respuesta?',
+          'Consultas de horario y ubicación que se repiten cada día',
+          'Mensajes que llegan cuando recepción ya ha cerrado',
+          'Pacientes que quieren pedir cita mientras tu equipo está ocupado',
         ].map((question) => (
           <li data-reveal-item class="border-t border-ink/15 py-5 first:border-t-0 first:pt-0">
             <p class="font-display text-lg leading-snug text-ink md:text-xl">{question}</p>
@@ -74,22 +74,22 @@
   <div class="shell grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
     <div>
       <h2 class="heading-section text-white" data-reveal="mask">
-        No viene a sustituir a nadie.{' '}
-        <span class="text-brand-teal">Viene a devolveros el tiempo.</span>
+        De una consulta{' '}
+        <span class="text-brand-teal">a una cita confirmada</span>
       </h2>
       <p class="prose-measure mt-6 text-white/85" data-reveal="up">
-        Recepción deja de repetir lo que ya está escrito. El equipo dedica las
-        explicaciones a quien las necesita de verdad. Y tú vuelves a lo que
-        ningún asistente puede hacer: cuidar de quien está delante.
+        Con el calendario opcional, UnionMolar consulta los horarios de tu clínica
+        y propone una cita disponible. El paciente elige y confirma la reserva en
+        la conversación.
       </p>
       <p class="mt-8 max-w-md border-l border-brand-teal/60 pl-5 text-lg leading-relaxed text-white" data-reveal="up">
-        Imagina el viernes por la tarde sin la cola de mensajes acumulados desde
-        el lunes. Eso es lo que compra UnionMolar: no tecnología, tardes así.
+        Una propuesta no es una cita confirmada. La disponibilidad se comprueba
+        de nuevo cuando el paciente confirma.
       </p>
       <div class="mt-10" data-reveal="up">
         <a
           href="#demo"
-          class="gradient-cta inline-flex rounded-full px-7 py-3.5 font-semibold text-white shadow-lg shadow-brand-teal/25 transition-transform hover:scale-[1.03]"
+          class="cta-primary inline-flex items-center px-6 py-3 font-semibold"
         >
           Verlo responder
         </a>

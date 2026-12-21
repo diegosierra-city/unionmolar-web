@@ -20,7 +20,7 @@ const suggestions = [
   <div class="shell grid gap-14 lg:grid-cols-12 lg:items-start lg:gap-16">
     <div class="lg:col-span-6">
       <h2 class="heading-section text-ink" data-reveal="mask">
-        Pruébalo como lo haría un paciente.
+        Pruébalo como lo haría un paciente
       </h2>
       <p class="prose-measure mt-6 text-mist" data-reveal="up">
         Esta es una clínica ficticia con su información de ejemplo. Escribe lo
@@ -30,7 +30,7 @@ const suggestions = [
       <div class="mt-9" data-reveal="up">
         <button
           type="button"
-          class="gradient-cta inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 font-semibold text-white shadow-lg shadow-brand-teal/25 transition-transform hover:scale-[1.03]"
+          class="cta-primary inline-flex items-center gap-2 px-6 py-3 font-semibold"
           data-demo-open
         >
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -75,7 +75,7 @@ const suggestions = [
           </p>
         </div>
 
-        <p class="mt-6 text-[0.8125rem] font-semibold tracking-wide text-mist uppercase">
+        <p class="mt-6 text-sm font-medium text-mist">
           Empieza por aquí
         </p>
         <ul class="mt-3 flex flex-col gap-2">
@@ -83,8 +83,9 @@ const suggestions = [
             <li>
               <button
                 type="button"
-                class="suggestion w-full rounded-[1rem] border border-ink/12 bg-white px-4 py-3 text-left text-base text-ink"
+                class="suggestion w-full rounded-[10px] border border-ink/12 bg-white px-4 py-3 text-left text-base text-ink"
                 data-demo-open
+                data-demo-question={suggestion}
               >
                 {suggestion}
               </button>
@@ -92,8 +93,8 @@ const suggestions = [
           ))}
         </ul>
         <p class="mt-3 text-sm leading-relaxed text-mist">
-          Al pulsar se abre el asistente: escribe la pregunta tal cual y mira
-          qué responde.
+          Elige una pregunta para dejarla preparada en el asistente. Puedes
+          editarla antes de enviarla; no se envía automáticamente.
         </p>
       </div>
     </div>
@@ -110,13 +111,13 @@ const suggestions = [
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center lg:col-span-5 lg:justify-end" data-reveal="up">
         <a
           href="#contacto"
-          class="gradient-cta rounded-full px-7 py-3.5 text-center font-semibold text-white shadow-lg shadow-brand-teal/25 transition-transform hover:scale-[1.03]"
+          class="cta-primary px-6 py-3 text-center font-semibold"
         >
           Contratar UnionMolar
         </a>
         <a
           href="#precios"
-          class="rounded-full border border-ink/25 px-7 py-3.5 text-center font-semibold text-ink transition-colors hover:border-brand-deep hover:text-brand-deep"
+          class="cta-secondary border border-ink/25 px-6 py-3 text-center font-semibold text-ink hover:border-brand-teal-deep hover:text-brand-teal-deep"
         >
           Ver precios y condiciones
         </a>
@@ -127,49 +128,55 @@ const suggestions = [
 
 <style>
   .suggestion {
-    transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .suggestion:hover {
     border-color: var(--color-brand-teal-deep);
-    transform: translateY(-1px);
-    box-shadow: 0 10px 24px -16px rgb(18 36 88 / 0.5);
-  }
-
-  .suggestion:active {
-    transform: translateY(0);
+    background-color: rgb(18 36 88 / 0.03);
   }
 </style>
 
 <script>
-  /**
-   * cc-widget.js crea su propio botón (`.cc-widget-launcher`) y pinta el chat
-   * en un iframe, así que aquí sólo se delega la apertura y se informa cuando
-   * el widget no llegó a cargar.
-   */
   const section = document.querySelector<HTMLElement>('[data-demo]');
   const demoWidgetId = section?.dataset.demoWidgetId ?? '';
   const launcher = () => document.getElementById(`cc-widget-${demoWidgetId}-launcher`);
+  let pendingControl: HTMLElement | null = null;
 
   const showFallback = (visible: boolean) => {
     section?.querySelector('[data-demo-fallback]')?.classList.toggle('hidden', !visible);
   };
 
-  const openDemo = () => {
+  const openDemo = (control: HTMLElement) => {
     const button = launcher();
-    if (!button) {
+    const panel = document.getElementById(`cc-widget-${demoWidgetId}-panel`);
+    const question = control.dataset.demoQuestion;
+    if (!button || (question && !(panel instanceof HTMLIFrameElement))) {
+      pendingControl = control;
       showFallback(true);
       return;
+    }
+    pendingControl = null;
+    if (question && panel instanceof HTMLIFrameElement) {
+      // El widget lee context como borrador editable, nunca como envío.
+      const url = new URL(panel.src);
+      url.searchParams.set('context', question);
+      panel.src = url.toString();
     }
     showFallback(false);
     if (button.getAttribute('aria-expanded') !== 'true') button.click();
   };
 
-  section?.querySelectorAll('[data-demo-open]').forEach((control) => {
-    control.addEventListener('click', openDemo);
+  section?.querySelectorAll<HTMLElement>('[data-demo-open]').forEach((control) => {
+    control.addEventListener('click', () => openDemo(control));
   });
 
-  /* El widget se carga en ocioso: se comprueba dos veces antes de avisar. */
+  const observer = new MutationObserver(() => {
+    if (pendingControl) openDemo(pendingControl);
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+
   const check = () => showFallback(!launcher());
   window.setTimeout(check, 4000);
   window.setTimeout(check, 9000);
