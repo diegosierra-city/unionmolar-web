@@ -61,6 +61,7 @@
   let quoteLoading = $state(false);
   let quoteError = $state('');
   let savedOrder = $state(null);
+  let savedCheckout = $state(null);
   let submissionKey = $state('');
   let submissionPayload = $state('');
 
@@ -284,8 +285,9 @@
       const data = await response.json();
       if (!response.ok || !data.ok) throw new Error(data?.error ?? 'No se pudo crear el pedido.');
       savedOrder = data.order;
-      if (data.checkout?.checkout_url) {
-        window.location.assign(data.checkout.checkout_url);
+      savedCheckout = data.checkout ?? null;
+      if (savedCheckout?.checkoutUrl) {
+        window.location.assign(savedCheckout.checkoutUrl);
         return;
       }
       await showSuccess();
@@ -315,8 +317,8 @@
         {#if !orderPaid}El pago sigue pendiente: te enviaremos las instrucciones para completarlo.{/if}
       {:else if orderPaid}
         Tu pago está confirmado. Estamos terminando de activar tu acceso y te enviaremos por correo el enlace para entrar en app.unionmolar.com.
-      {:else if savedOrder?.provider === 'wompi'}
-        Tu pedido está preparado. Continúa el pago para activar la configuración.
+      {:else if savedCheckout?.message}
+        {savedCheckout.message}
       {:else}
         Tu pedido está guardado. Estamos activando tu acceso y cambiando nuestro proveedor de pagos para tu país: te enviaremos por correo las instrucciones para completar el pago.
       {/if}
