@@ -4,6 +4,7 @@ import ChatDock from '../components/ChatDock.astro';
 import Problema from '../components/sections/Problema.astro';
 import Demo from '../components/sections/Demo.astro';
 import Beneficios from '../components/sections/Beneficios.astro';
+import Diferencias from '../components/sections/Diferencias.astro';
 import Confianza from '../components/sections/Confianza.astro';
 import Precios from '../components/sections/Precios.astro';
 import Preguntas from '../components/sections/Preguntas.astro';
@@ -80,7 +81,7 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
           <p class="text-shadow-hero mt-5 text-base leading-relaxed text-white/90 sm:text-lg">
             UnionMolar responde consultas administrativas con la información de tu
             clínica, mientras tu equipo atiende a los pacientes. Añade el calendario
-            opcional para consultar disponibilidad y reservar con confirmación del paciente.
+            propio opcional para consultar disponibilidad y reservar con confirmación del paciente.
           </p>
 
           <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -104,7 +105,7 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
 
           <!-- Invitación al scroll -->
           <p class="text-shadow-hero mt-7 flex items-center gap-2 text-sm font-medium text-white/85">
-            Descubre cómo puede ayudar a tu equipo.
+            Descubre cómo puede ayudar a tu equipo
             <svg
               class="h-4 w-4 text-brand-teal"
               fill="none"
@@ -226,6 +227,7 @@ const frameAt = (f: number) => frameSrc(Math.round(f * (seqCount - 1)));
   <Demo />
   <Problema />
   <Beneficios />
+  <Diferencias />
   <Precios />
   <Confianza />
   <Preguntas />

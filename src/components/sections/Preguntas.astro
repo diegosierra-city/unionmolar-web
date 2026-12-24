@@ -17,8 +17,12 @@ const faqs = [
     a: 'Revisamos contigo horarios, servicios, preguntas frecuentes y tono de respuesta. Probamos las consultas habituales y las que debe dirigir a tu equipo antes de activar el servicio. La IA puede equivocarse; esa revisión no sustituye la supervisión de la clínica.',
   },
   {
+    q: '¿Puedo probar el asistente de mi clínica antes de que lo vean mis pacientes?',
+    a: 'Sí. Durante la puesta en marcha completas los datos de tu clínica en un flujo guiado con revisión automática de huecos y contradicciones. Después pruebas el asistente en un chat privado y solo activamos el widget público y el número oficial de WhatsApp de Meta cuando apruebas las pruebas.',
+  },
+  {
     q: '¿Puede reservar citas directamente?',
-    a: 'Sí, si contratas el calendario de citas. Consulta disponibilidad por servicio y profesional, propone una hora y registra la reserva después de que el paciente la confirme. La disponibilidad se comprueba de nuevo al confirmar: una propuesta no bloquea la hora. Sin calendario, puede explicar cómo pedir cita o facilitar tu enlace de reservas.',
+    a: 'Sí, si contratas el calendario de citas propio de UnionMolar. Consulta disponibilidad por servicio y profesional, propone una hora y registra la reserva después de que el paciente la confirme. La disponibilidad se comprueba de nuevo al confirmar: una propuesta no bloquea la hora. No se integra con otros calendarios ni con sistemas internos de gestión dental; sin calendario, puede explicar cómo pedir cita o facilitar tu enlace de reservas.',
   },
   {
     q: '¿Puede reservar por WhatsApp?',
@@ -26,7 +30,7 @@ const faqs = [
   },
   {
     q: '¿Puedo trabajar con varios profesionales?',
-    a: 'Sí. El calendario puede contemplar varios profesionales, cada uno con sus servicios y horarios. Acordamos cuántos se incluyen y probamos las reglas de disponibilidad antes de activar las reservas.',
+    a: 'Sí. El calendario propio admite hasta 25 servicios y 25 profesionales, cada uno con sus horarios y una vista de agenda de solo lectura para consultar sus citas sin entrar en la configuración de la clínica. Acordamos cuántos se incluyen y probamos las reglas de disponibilidad antes de activar las reservas.',
   },
   {
     q: '¿Puede ayudar a cambiar o cancelar una cita?',
@@ -37,8 +41,12 @@ const faqs = [
     a: 'Los planes de atención incluyen el chat de tu web y un número de WhatsApp. Puedes empezar por un canal y activar el otro cuando esté preparado. La conexión de WhatsApp está sujeta a los requisitos y políticas de Meta; no incluye campañas masivas ni llamadas de voz. Los cargos que Meta aplica por WhatsApp Business no forman parte del plan: corren por tu cuenta y te los repercutimos a coste, desglosados en factura.',
   },
   {
-    q: '¿Se integra con mi programa de gestión dental?',
-    a: 'Conectamos el asistente a un calendario de citas que configuramos y mantenemos para tu clínica. No implica sincronización automática con tu programa de gestión dental. Si ya utilizas uno, revisamos contigo el flujo de trabajo y la compatibilidad antes de contratar, para evitar llevar agendas duplicadas sin un proceso claro.',
+    q: '¿Se integra con otros calendarios o con el sistema de gestión de mi clínica?',
+    a: 'No. UnionMolar funciona con un calendario de citas propio que configuramos y mantenemos para tu clínica. No hacemos integración con otros calendarios (como Google Calendar u Outlook) ni con sistemas que manejan la operación interna de la odontología (software de gestión dental, historias clínicas, tratamientos o facturación). Si prefieres seguir usando solo tu sistema actual, puedes elegir el plan Atención y el asistente orientará al paciente hacia tu enlace de reservas o tu recepción.',
+  },
+  {
+    q: '¿Puedo importar mi calendario actual o exportar mis citas si me voy?',
+    a: 'Sí. Aunque UnionMolar no se sincroniza en vivo con software de gestión dental, puedes importar citas existentes desde Excel, CSV o archivos .ics con vista previa antes de guardarlas. También puedes exportar en cualquier momento la agenda completa o la de cada profesional en formato .ics (compatible con Google Calendar, Outlook y Apple Calendar), Excel o CSV.',
   },
   {
     q: '¿Responde fuera del horario de la clínica?',
@@ -73,8 +81,12 @@ const faqs = [
     a: 'No hay permanencia: la suscripción es mensual y se renueva automáticamente, con la mensualidad facturada por anticipado. Puedes cancelarla directamente desde Facturación, en el panel de la aplicación, o escribir a soporte@unionmolar.com. La cancelación desde el panel evita la factura siguiente y mantiene el asistente activo hasta el final del mes ya pagado. Para añadir el calendario o ampliar canales, agenda el cambio con nuestro equipo antes de aplicarlo.',
   },
   {
+    q: '¿Qué cuenta como una conversación?',
+    a: 'Una conversación equivale a una sesión completa entre un paciente y el asistente, sin importar cuántos mensajes intercambien durante esa consulta. En WhatsApp, una sesión nueva empieza tras 24 horas sin mensajes.',
+  },
+  {
     q: '¿Qué pasa si supero el volumen incluido?',
-    a: 'El servicio continúa y no hay cargos automáticos por excedente. Si lo superas durante dos meses consecutivos, te proponemos ampliar el plan o preparar una solución a medida. El servicio no se interrumpe por este motivo, salvo uso abusivo, riesgo de seguridad o impago. Cualquier ampliación se acuerda por escrito antes de aplicarse. Los cargos de Meta u otros proveedores y las integraciones a medida se indican por separado cuando corresponda.',
+    a: 'El servicio continúa y no hay cargos automáticos por excedente. Si lo superas durante dos meses consecutivos, te proponemos ampliar el plan o preparar una solución a medida. El servicio no se interrumpe por este motivo, salvo uso abusivo, riesgo de seguridad o impago. Cualquier ampliación se acuerda por escrito antes de aplicarse. Los cargos de Meta u otros proveedores se indican por separado cuando corresponda.',
   },
   {
     q: '¿Dónde leo las condiciones y las políticas legales?',

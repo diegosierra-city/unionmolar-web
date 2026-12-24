@@ -37,8 +37,8 @@ export const FALLBACK_PLANS: CommercialPlan[] = [
   },
   {
     key: 'citas', name: 'Atención + Citas', shortName: 'Atención + Citas',
-    description: 'Atención administrativa y reservas con confirmación del paciente.', prices: calendarPrices,
-    features: ['Web y WhatsApp incluidos', '1.000 conversaciones al mes', '300 operaciones de cita al mes', 'Agenda opcional con confirmación del paciente', 'Configuración y puesta en marcha guiada'],
+    description: 'Atención administrativa y reservas en calendario propio con confirmación del paciente.', prices: calendarPrices,
+    features: ['Web y WhatsApp incluidos', '1.000 conversaciones al mes', '300 operaciones de cita al mes', 'Calendario propio de UnionMolar con confirmación del paciente', 'Sin integración con otros calendarios ni sistemas internos de la clínica', 'Configuración y puesta en marcha guiada'],
   },
 ];
 

@@ -17,17 +17,25 @@ const benefits = [
   {
     title: 'Un camino más sencillo para pedir cita',
     result:
-      'Si eliges la agenda opcional, la configuramos para tu clínica. Una vez habilitada, el asistente consulta disponibilidad y propone una cita que solo se reserva tras la confirmación del paciente.',
+      'Si eliges el calendario propio opcional de UnionMolar, lo configuramos para tu clínica. Una vez habilitado, el asistente consulta disponibilidad y propone una cita que solo se reserva tras la confirmación del paciente.',
     detail:
-      'No es una integración automática con cualquier software dental. Si mantienes tu sistema actual, podemos orientar al paciente hacia tu enlace de reservas.',
+      'No hacemos integración con otros calendarios ni con sistemas que manejan la operación interna de la odontología (software de gestión dental, historias clínicas o facturación). Si prefieres mantener tu sistema actual, el asistente puede orientar al paciente hacia tu enlace de reservas.',
     example: 'Quiero una primera visita. ¿Cómo la pido?',
   },
   {
-    title: 'Web y WhatsApp, incluidos',
+    title: 'Agenda exclusiva sin tocar tu sistema clínico',
     result:
-      'Tus pacientes pueden consultar la información de la clínica en ambos canales. Con la agenda habilitada, confirman la reserva con un botón en la web o mediante un enlace desde WhatsApp.',
+      'Con el plan de citas, tu clínica cuenta con su propia agenda aislada para hasta 25 servicios y 25 profesionales, con vista general para recepción y vista de consulta para cada doctor.',
     detail:
-      'Configuramos ambos canales contigo. En WhatsApp, la atención se ajusta a la ventana permitida por el canal, sin campañas proactivas.',
+      'No accedemos a tu software dental ni a historias clínicas, y puedes importar o exportar citas en Excel, CSV o formato .ics cuando lo necesites.',
+    example: '¿Qué huecos tiene la doctora Martínez el jueves por la tarde?',
+  },
+  {
+    title: 'Web con tu marca y WhatsApp oficial, incluidos',
+    result:
+      'Tus pacientes consultan y piden cita en el chat de tu web y en tu número de WhatsApp oficial de Meta. Con la agenda habilitada, confirman con un botón en la web o con un enlace de un solo uso desde WhatsApp.',
+    detail:
+      'Personalizamos colores, textos y el logotipo de tu clínica en el widget y en los correos de cita. En WhatsApp, la atención sigue la ventana oficial de Meta, sin campañas masivas.',
     example: '¿Cómo llego a la clínica?',
   },
   {
@@ -35,7 +43,7 @@ const benefits = [
     result:
       'Adaptamos el tono, las preguntas frecuentes y las indicaciones para presentar tus servicios de forma cercana y clara.',
     detail:
-      'Tu equipo revisa las respuestas de ejemplo y las instrucciones del asistente.',
+      'Revisamos posibles contradicciones en horarios o servicios y pruebas el asistente en privado antes de abrirlo a pacientes.',
     example: '¿Qué necesito llevar a mi primera visita?',
   },
 ];
@@ -81,7 +89,7 @@ const benefits = [
     </div>
 
     <p class="mt-5 text-sm text-mist" data-reveal="soft">
-      Ejemplo con calendario de citas conectado, no una reserva real. El resultado
+      Ejemplo con el calendario de citas de UnionMolar, no una reserva real. El resultado
       depende de la disponibilidad y de la confirmación del paciente.
     </p>
 
@@ -91,7 +99,7 @@ const benefits = [
         <div class="lg:sticky lg:top-28">
           <p class="kicker text-brand-deep" data-reveal="up">Cómo te ayuda</p>
           <p class="mt-4 font-display text-2xl leading-snug text-ink md:text-[1.75rem]" data-reveal="up">
-            Información práctica y un siguiente paso para tus pacientes.
+            Información práctica y un siguiente paso para tus pacientes
           </p>
           <p class="mt-6 text-base leading-relaxed text-mist" data-reveal="up">
             Desde una duda sobre horarios hasta una primera visita: apoyo en
@@ -108,7 +116,7 @@ const benefits = [
               {benefit.result}
             </p>
             <p class="mt-4 text-sm leading-relaxed text-ink">
-              <span class="font-semibold text-brand-deep">En tu clínica:</span>
+              <span class="font-semibold text-brand-deep">En tu clínica:</span>{' '}
               {benefit.detail}
             </p>
             <p class="bubble bubble-patient mt-4 inline-block max-w-full bg-ink/[0.05] text-ink">
@@ -121,7 +129,7 @@ const benefits = [
 
     <div class="mt-16 border-t border-ink/12 pt-10" data-reveal="up">
       <p class="font-display text-2xl leading-snug text-ink md:text-[2rem]">
-        Menos respuestas repetitivas. Más espacio para la atención personal.
+        Menos respuestas repetitivas. Más espacio para la atención personal
       </p>
       <a
         href="#precios"

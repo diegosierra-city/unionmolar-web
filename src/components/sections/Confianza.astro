@@ -6,11 +6,23 @@ const limits = [
   },
   {
     title: 'Apoyo administrativo, no atención médica',
-    body: 'Está pensado para consultas prácticas y reservas, no para diagnosticar, valorar síntomas ni recomendar tratamientos. No sustituye una consulta profesional ni es un servicio de urgencias.',
+    body: 'Las reglas de seguridad clínica están fijadas a nivel de sistema en cada turno y no pueden desactivarse desde la conversación. Está pensado para consultas prácticas y reservas, no para diagnosticar, valorar síntomas ni recomendar tratamientos. No sustituye una consulta profesional ni es un servicio de urgencias.',
   },
   {
     title: 'Reservas con confirmación del paciente',
-    body: 'Con la agenda opcional configurada y habilitada, el asistente consulta disponibilidad y propone una cita. La reserva requiere la confirmación del paciente; una propuesta no es una cita confirmada.',
+    body: 'Con el calendario propio opcional configurado y habilitado, el asistente consulta disponibilidad y propone una cita. La reserva requiere la confirmación del paciente; una propuesta no es una cita confirmada.',
+  },
+  {
+    title: 'Protección frente a solapes y reservas accidentales',
+    body: 'Cada confirmación vuelve a comprobar la disponibilidad real en base de datos y bloquea la agenda durante la operación para evitar reservas duplicadas, incluso entre servicios con duraciones distintas. El enlace de confirmación enviado por WhatsApp caduca y solo admite un uso.',
+  },
+  {
+    title: 'Calendario propio, sin integraciones externas',
+    body: 'El plan con citas funciona únicamente con el calendario que configuramos dentro de UnionMolar. No hacemos integración con otros calendarios externos ni con sistemas que manejan la operación interna de la odontología (software de gestión clínica, historias clínicas, tratamientos o facturación).',
+  },
+  {
+    title: 'Aislamiento por clínica y control de accesos',
+    body: 'Cada clínica opera con sus datos, credenciales cifradas y calendario separados. El chat web solo carga en los dominios que autorices, y cambiar la contraseña cierra de inmediato las sesiones anteriores en el panel.',
   },
   {
     title: 'Datos y condiciones, antes de activar',
@@ -23,9 +35,9 @@ const limits = [
 ];
 
 const teamQueries = [
-  'Consultas sobre síntomas o tratamientos.',
-  'Peticiones fuera de las reglas de reserva acordadas.',
-  'Dudas sobre una respuesta del asistente.',
+  'Consultas sobre síntomas o tratamientos',
+  'Peticiones fuera de las reglas de reserva acordadas',
+  'Dudas sobre una respuesta del asistente',
 ];
 ---
 

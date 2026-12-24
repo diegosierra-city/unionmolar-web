@@ -11,12 +11,12 @@ const steps = [
     body: 'Revisa el importe antes de pagar. La puesta en marcha equivale a una mensualidad de tu plan.',
   },
   {
-    title: 'Configuramos y probamos',
-    body: 'Preparamos los contenidos, conectamos los canales y comprobamos contigo las respuestas y las reservas, si las has contratado.',
+    title: 'Configuras y pruebas en privado',
+    body: 'Completas los datos de tu clínica en un asistente guiado de cinco pasos, revisamos posibles huecos o contradicciones y pruebas respuestas y reservas en un chat privado antes de publicarlo.',
   },
   {
-    title: 'Activamos contigo',
-    body: 'Aceptas las pruebas y dejamos todo listo. La primera mensualidad se cobra al inicio del mes siguiente, por adelantado.',
+    title: 'Apruebas y activamos canales',
+    body: 'Solo cuando das tu visto bueno conectamos el canal oficial de WhatsApp de Meta y dejamos tu web lista. La primera mensualidad se cobra al inicio del mes siguiente, por adelantado.',
   },
 ];
 ---
@@ -45,22 +45,24 @@ const steps = [
         <p class="mt-3 text-base leading-relaxed text-mist">
           Revisión de la información de tu clínica, configuración del asistente,
           conexión de los canales y pruebas contigo. En Atención + Citas también
-          preparamos los servicios, profesionales y horarios del calendario acordado.
-          No incluye sincronización automática con tu programa de gestión dental.
+          preparamos los servicios, profesionales y horarios en el calendario propio
+          de UnionMolar. No hacemos integración con otros calendarios ni con sistemas
+          que manejan la operación interna de la clínica dental.
         </p>
       </div>
       <div>
         <h3 class="font-display text-xl font-semibold">Consumo y costes adicionales</h3>
         <p class="mt-3 text-base leading-relaxed text-mist">
-          Cada plan muestra su volumen mensual de conversaciones y, cuando incluye citas, sus
-          operaciones disponibles. Si el uso supera ese volumen durante dos
-          meses consecutivos, te proponemos ampliar el plan o preparar una solución a
-          medida. No hay cargos automáticos por excedente y el servicio no se interrumpe
-          por este motivo, salvo uso abusivo, riesgo de seguridad o impago. La mensualidad no
-          cubre los cargos de Meta por WhatsApp Business ni los de otros proveedores: son por
-          tu cuenta y se repercuten a coste, desglosados en factura. Las integraciones a medida
-          se desglosan aparte. WhatsApp requiere una cuenta y un número aptos
-          para su conexión. Todo el detalle, en las{' '}
+          Cada plan muestra su volumen mensual de conversaciones —una conversación equivale
+          a una sesión completa entre paciente y asistente, no a un mensaje individual— y,
+          cuando incluye citas, sus operaciones disponibles. Si el uso supera ese volumen
+          durante dos meses consecutivos, te proponemos ampliar el plan o preparar una
+          solución a medida. No hay cargos automáticos por excedente y el servicio no se
+          interrumpe por este motivo, salvo uso abusivo, riesgo de seguridad o impago. La
+          mensualidad no cubre los cargos de Meta por WhatsApp Business ni los de otros
+          proveedores: son por tu cuenta y se repercuten a coste, desglosados en factura.
+          WhatsApp requiere una cuenta y un número aptos para su conexión. Todo el detalle,
+          en las{' '}
           <a href="/legal/condiciones" class="underline underline-offset-3 hover:text-brand-deep">Condiciones del servicio</a>.
         </p>
       </div>
@@ -81,7 +83,7 @@ const steps = [
     <ol class="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8" data-reveal="list">
       {steps.map((step, index) => (
         <li data-reveal-item class="relative">
-          <p class="font-display text-[2.75rem] leading-none font-semibold text-brand-teal/30" aria-hidden="true">
+          <p class="font-display text-[2.75rem] leading-none font-semibold tabular-nums text-brand-teal/30" aria-hidden="true">
             {String(index + 1).padStart(2, '0')}
           </p>
           <h3 class="mt-4 font-display text-xl font-semibold text-ink">{step.title}</h3>

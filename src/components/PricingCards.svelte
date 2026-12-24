@@ -137,9 +137,11 @@
     </ul>
   {/if}
   <p class="mt-4 max-w-3xl text-[0.9375rem] leading-relaxed text-mist">
-    Sin permanencia. La puesta en marcha incluye configuración y pruebas hasta el
-    inicio del mes siguiente. Después se factura la mensualidad de tu plan por
-    adelantado. El alcance y el volumen se fijan antes de pagar.
+    Sin permanencia. Cada conversación equivale a una sesión completa entre
+    paciente y asistente, no a un mensaje suelto. La puesta en marcha incluye
+    configuración y pruebas hasta el inicio del mes siguiente. Después se
+    factura la mensualidad de tu plan por adelantado. El alcance y el volumen se
+    fijan antes de pagar.
   </p>
 </div>
 {#if catalogError}<p class="mt-4 text-sm text-red-700" role="status">{catalogError}</p>{/if}

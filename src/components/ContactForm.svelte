@@ -39,7 +39,6 @@
   let plan = $state('');
   let channel = $state('ambos');
   let agendasCount = $state('');
-  let software = $state('');
   let message = $state('');
   let termsAccepted = $state(false);
   let honeypot = $state('');
@@ -260,7 +259,6 @@
       email: email.trim(),
       phone: phone.trim(),
       agendasCount: includesAppointments && agendasCount ? Number(agendasCount) : undefined,
-      software: includesAppointments && software.trim() ? software.trim() : undefined,
       message: message.trim(),
       termsAccepted: true,
       coupon: appliedCoupon || undefined,
@@ -402,16 +400,15 @@
     </fieldset>
 
     {#if includesAppointments}
-      <div class="mt-5 grid gap-5 rounded-xl bg-ink/[0.03] p-5 sm:grid-cols-2">
-        <div>
+      <div class="mt-5 rounded-xl bg-ink/[0.03] p-5">
+        <div class="sm:max-w-[16rem]">
           <label for="c-agendas-count" class={labelClass}>Profesionales con agenda</label>
-          <input id="c-agendas-count" name="agendasCount" type="number" min="1" max="200" step="1" placeholder="3" aria-invalid={Boolean(fieldErrors.agendasCount)} aria-describedby={fieldErrors.agendasCount ? 'c-agendas-count-error' : undefined} class="{fieldClass} {fieldErrors.agendasCount ? fieldBad : fieldOk}" bind:value={agendasCount} oninput={() => clearFieldError('agendasCount')} />
+          <input id="c-agendas-count" name="agendasCount" type="number" min="1" max="200" step="1" placeholder="3" aria-invalid={Boolean(fieldErrors.agendasCount)} aria-describedby={fieldErrors.agendasCount ? 'c-agendas-count-error' : 'c-agendas-note'} class="{fieldClass} {fieldErrors.agendasCount ? fieldBad : fieldOk}" bind:value={agendasCount} oninput={() => clearFieldError('agendasCount')} />
           {#if fieldErrors.agendasCount}<p id="c-agendas-count-error" class="mt-2 text-sm text-red-700">{fieldErrors.agendasCount}</p>{/if}
         </div>
-        <div>
-          <label for="c-software" class={labelClass}>Programa de gestión</label>
-          <input id="c-software" name="software" maxlength="120" placeholder="Nombre del programa" class="{fieldClass} {fieldOk}" bind:value={software} />
-        </div>
+        <p id="c-agendas-note" class={hintClass}>
+          Las citas funcionan únicamente con el calendario propio de UnionMolar. No hacemos integración con otros calendarios ni con sistemas que manejan la operación interna de la odontología.
+        </p>
       </div>
     {/if}
 
@@ -487,6 +484,13 @@
             La puesta en marcha cubre la configuración y las pruebas hasta el inicio del mes siguiente. La primera mensualidad se cobrará entonces por adelantado.
           {/if}
         </p>
+        {#if includesAppointments}
+          <p class="mt-2 text-[0.9375rem] leading-relaxed text-mist">
+            El plan con citas usa únicamente el calendario propio de UnionMolar: no incluye
+            integración con otros calendarios ni con sistemas que manejan la operación interna
+            de la odontología.
+          </p>
+        {/if}
         {#if channel !== 'web'}
           <p class="mt-2 text-[0.9375rem] leading-relaxed text-mist">
             La atención por WhatsApp usa la plataforma de WhatsApp Business de Meta, que puede

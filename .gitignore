@@ -29,3 +29,4 @@ pnpm-debug.log*
 # runtime del endpoint PHP (throttle por IP) — sólo existe en el servidor
 public/.rate/
 public/api/.rate/
+.unslop-anything/
